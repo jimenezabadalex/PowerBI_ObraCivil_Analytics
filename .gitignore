@@ -1,0 +1,84 @@
+# ==========================
+# POWER BI
+# ==========================
+
+*.pbix.autorecover
+
+# Versiones temporales
+*.tmp
+*.temp
+*.bak
+
+# ==========================
+# DATOS CONFIDENCIALES
+# ==========================
+
+# CSV reales
+data/raw/*
+!data/raw/.gitkeep
+
+# Excel reales
+*.xlsx
+*.xls
+*.xlsm
+
+# Exportaciones contables
+*.txt
+*.csv
+
+# Permitir datasets anonimizados
+!data/demo.csv
+!data/sample_dataset.csv
+
+# ==========================
+# DOCUMENTOS INTERNOS
+# ==========================
+
+*.pdf
+*.docx
+*.doc
+
+# Permitir documentación pública
+!README.md
+
+# ==========================
+# CREDENCIALES
+# ==========================
+
+.env
+.env.local
+.env.production
+
+secrets.json
+credentials.json
+
+# ==========================
+# WINDOWS
+# ==========================
+
+Thumbs.db
+Desktop.ini
+
+# ==========================
+# POWER BI CACHE
+# ==========================
+
+*.dmp
+
+# ==========================
+# LOGS
+# ==========================
+
+*.log
+
+# ==========================
+# VSCODE
+# ==========================
+
+.vscode/
+
+# ==========================
+# IDEA
+# ==========================
+
+.idea/

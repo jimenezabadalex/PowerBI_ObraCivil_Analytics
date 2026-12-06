@@ -1,10 +1,18 @@
-\# Informe de Consultoría BI y Branding Corporativo para Power BI
+\# 1. Resumen de la empresa
 
-\*\*Cliente:\*\* Quintanamur S.L. (`https://quintanamur.es`)  
 
-\*\*Sede:\*\* Yecla, Región de Murcia · NIF: `B-22726343`  
 
-\*\*Objetivo:\*\* Traducir la identidad corporativa, visual y operativa de Quintanamur S.L. en una especificación integral para diseñar un \*\*Dashboard Ejecutivo y Financiero en Power BI\*\* hecho a medida.
+\- \*\*Nombre comercial:\*\* Quintanamur (razón social: \*\*Quintanamur S.L.\*\*).
+
+\- \*\*Sector:\*\* Obra civil, excavaciones y servicios agrícolas con maquinaria propia.
+
+\- \*\*Actividad principal:\*\* Ejecución de trabajos de movimiento de tierras, excavaciones, cimentaciones, arreglo de caminos rurales, desbroce forestal y preparación agrícola de terrenos (despedregado, desfonde, arranque y plantación).
+
+\- \*\*Público objetivo:\*\* Empresas constructoras, promotores de infraestructuras y parques fotovoltaicos, entidades gestoras de caminos rurales, explotaciones y bodegas agrícolas, así como clientes particulares con proyectos de acondicionamiento de terrenos o excavación.
+
+\- \*\*Breve descripción del negocio:\*\*  
+
+&#x20; Quintanamur S.L. es una empresa familiar con sede en Yecla (Región de Murcia) cuyos orígenes se remontan a 1998 y que en 2025 consolidó su estructura societaria para impulsar su crecimiento en obra civil junto a su actividad agrícola tradicional. Opera directamente con maquinaria propia y sin intermediarios, ofreciendo soluciones integrales de preparación de suelos, excavaciones y acondicionamiento de fincas y viales en su ámbito comarcal y provincias limítrofes. Su modelo de negocio combina proyectos puntuales de obra civil con trabajos agrícolas de carácter estacional, lo que se refleja financieramente en una tesorería marcada por cobros de obra y campañas, junto a pagos recurrentes vinculados a suministros, estructura y amortización de capital.
 
 
 
@@ -12,73 +20,119 @@
 
 
 
-\## 1. Identidad corporativa
+\# 2. Valores de marca
 
 
 
-\### Nombre comercial y razón social
-
-\- \*\*Nombre comercial:\*\* \*\*Quintanamur\*\* (razón social: \*\*Quintanamur S.L.\*\*, constituida en julio de 2025 como evolución empresarial de la herencia familiar \*"La Casa Quintana"\*, activa en el sector desde 1998).
-
-\- \*\*Lema / Descriptor institucional:\*\* \*Ingeniería Civil y Agraria de Precisión\* · \*Maquinaria al servicio de la obra civil y el campo\*.
+Los valores corporativos de Quintanamur S.L. que deben trasladarse visualmente al informe financiero son:
 
 
 
-\### Sector de actividad
+\- \*\*Solidez y robustez:\*\* Transmite estabilidad financiera, respaldo patrimonial propio y seriedad industrial.
 
-Empresa industrial de \*\*servicios con maquinaria pesada propia\*\* que opera bajo un modelo estratégico de \*\*doble vertical\*\*:
+\- \*\*Claridad y trato directo:\*\* Ausencia de artificios visuales; la información se presenta de forma limpia, transparente y sin intermediarios visuales.
 
-1\. \*\*Obra Civil, Excavaciones y Movimiento de Tierras\*\* (infraestructuras, viales, parcelas industriales y plantas solares).
+\- \*\*Precisión y rigor técnico:\*\* Orden geométrico, alineación estricta y jerarquía clara en la lectura de cifras.
 
-2\. \*\*Servicios Agrícolas de Alta Potencia y Precisión\*\* (preparación de suelos, despedregado profundo y plantación guiada por satélite).
+\- \*\*Cercanía y arraigo:\*\* Tonalidades cálidas vinculadas a la tierra y al entorno mediterráneo, evitando la frialdad del gris o azul bancario genérico.
+
+\- \*\*Profesionalidad y solvencia:\*\* Estética cuidada y contemporánea que refleja la evolución de un negocio familiar hacia una sociedad consolidada.
+
+\- \*\*Equilibrio y versatilidad:\*\* Convivencia armónica de sus dos áreas de actividad (obra civil y agricultura) bajo una identidad coherente.
 
 
 
-\### Servicios principales
+\---
 
 
 
-| Vertical de negocio | Servicio | Especialización técnica destacada |
+\# 3. Branding visual
+
+
+
+Los colores oficiales extraídos del sistema de diseño de la web (\[global.css](file:///c:/Users/alexj/Quintanamur-web/src/styles/global.css)) son:
+
+
+
+\### Paleta identificada
+
+
+
+| Categoría | Nombre corporativo | Código HEX |
 
 | :--- | :--- | :--- |
 
-| \*\*Obra Civil y Excavaciones\*\* | \*\*Excavaciones, cimentaciones y nivelaciones\*\* | Zanjas de canalización, cimentaciones, piscinas, terraplenados, demolición con martillo hidráulico y levantamiento de pavimentos (Retropala mixta Caterpillar / TrinityB 432). |
+| \*\*Principal\*\* | Verde Fendt \*(Primary)\* | `#61993B` |
 
-| \*\*Obra Civil y Excavaciones\*\* | \*\*Arreglo y trituración de caminos rurales\*\* | Despeje de desprendimientos, trituración de piedra \*in situ\* y regularización/compactación de pistas forestales y viales rurales (Fendt + pala + Fresadora FI-IVAN). |
+| \*\*Principal\*\* | Verde Oscuro \*(Primary Container)\* | `#4A752D` |
 
-| \*\*Obra Civil y Excavaciones\*\* | \*\*Trituración de arbolado y desbroce integral\*\* | Desbroce pesado de vegetación densa, \*mulching\* de biomasa para prevención de incendios, parcelas industriales y parques fotovoltaicos (Trituradora Forestal TFT Cancela). |
+| \*\*Principal\*\* | Ocre Seco / Tierra \*(Secondary)\* | `#B58753` |
 
-| \*\*Servicios Agrícolas\*\* | \*\*Despedregado y trituración de piedra\*\* | Molienda de roca \*in situ\* hasta 35 cm de profundidad sin retirada de material (Fendt 933/930 Vario + Fresadora FI-IVAN + Molinos Bugnot 52 / Pierres \& Cailloux + Fendt 211 con hilerador). |
+| \*\*Principal\*\* | Marrón Tierra \*(On-Surface / Inverse)\* | `#3A2E26` |
 
-| \*\*Servicios Agrícolas\*\* | \*\*Plantación con guiado GPS RTK\*\* | Alineación satelital milimétrica, apertura de surco, inserción y tutorado en una sola pasada para viñedo, almendro y olivo (Fendt 722 Vario + GPS Topcon RTK). |
+| \*\*Secundario\*\* | Naranja Arcilla \*(Tertiary)\* | `#D96C21` |
 
-| \*\*Servicios Agrícolas\*\* | \*\*Desfonde de tierras y arado profundo\*\* | Subsolado y volteo profundo para romper suela de labor y mejorar drenaje y enraizamiento (Arado Topo Subsolador y Arado de Desfonde pesado). |
+| \*\*Secundario\*\* | Naranja Profundo \*(Tertiary Container)\* | `#BA5815` |
 
-| \*\*Servicios Agrícolas\*\* | \*\*Arranque de viña y limpieza de cultivos\*\* | Extracción mecánica integral de cepas y raíces, acopio de sarmientos y perfilado de finca (John Deere 7710 + extractor + pala). |
+| \*\*Secundario\*\* | Ocre Claro \*(Secondary Container)\* | `#DEB583` |
+
+| \*\*Secundario\*\* | Verde Claro \*(Primary Fixed)\* | `#8EC468` |
+
+| \*\*Apoyo\*\* | Fondo Arena \*(Background / Surface)\* | `#F9F8F5` |
+
+| \*\*Apoyo\*\* | Blanco Tarjeta \*(Surface Lowest)\* | `#FFFFFF` |
+
+| \*\*Apoyo\*\* | Arena Suave \*(Surface Low / Container)\* | `#F5F3ED` / `#EEEAE0` |
+
+| \*\*Apoyo\*\* | Arena Media \*(Surface High / Dim)\* | `#E7E2D6` / `#DED7C9` |
+
+| \*\*Apoyo\*\* | Marrón Medio \*(Texto secundario)\* | `#5F5148` |
+
+| \*\*Apoyo\*\* | Piedra / Borde \*(Outline / Variant)\* | `#8C7E73` / `#CFC5BA` |
+
+| \*\*Apoyo (Semántico)\*\* | Rojo Alerta \*(Error)\* | `#BA1A1A` |
+
+| \*\*Apoyo (Semántico)\*\* | Rojo Suave \*(Error Container)\* | `#FFDAD6` |
 
 
 
-\### Propuesta de valor
-
-\- \*\*«No somos intermediarios»:\*\* Trato directo con los propietarios y operarios de las máquinas, eliminando subcontratas y sobrecostes ocultos.
-
-\- \*\*100 % Maquinaria propia de gama alta:\*\* Flota propia en renovación constante (tractores Fendt Vario de hasta 330 CV, John Deere, retropala mixta e implementos especializados).
-
-\- \*\*Versatilidad operativa (Dualidad Obra \& Campo):\*\* Los mismos activos tractores de alta potencia se comparten entre obra civil y agricultura, optimizando la disponibilidad durante todo el año.
-
-\- \*\*Tecnología y precisión medible:\*\* Guiado satelital \*\*Topcon RTK\*\*, fresado hasta 35 cm y compromiso de respuesta comercial en menos de 24 horas laborables.
-
-\- \*\*Cobertura geográfica estructurada:\*\* Radio de actuación directa de \*\*60 km desde Yecla\*\* (Altiplano: Yecla, Jumilla, Villena) y capacidad de despliegue hasta \*\*100 km / grandes proyectos\*\* en Murcia, Alicante y Albacete.
+\### Aplicación recomendada en Power BI
 
 
 
-\### Público objetivo
+\- \*\*Uso recomendado dentro de Power BI:\*\*
 
-\- \*\*B2B Obra Civil y Energía:\*\* Empresas constructoras, promotores de \*\*plantas solares fotovoltaicas\*\*, promotores industriales/logísticos, ayuntamientos y gestores de caminos rurales y pistas forestales.
+&#x20; - `#3A2E26` (Marrón Tierra) para barra de cabecera, títulos principales, textos de cifras y líneas de totales.
 
-\- \*\*B2B Agrícola y Agroindustrial:\*\* Propietarios de fincas medianas y grandes, bodegas, cooperativas y explotaciones de viñedo, almendro y olivo en proceso de reestructuración o nueva plantación.
+&#x20; - `#61993B` (Verde Fendt) y `#B58753` (Ocre Seco) como colores protagonistas para diferenciar visualmente las dos grandes direcciones del flujo bancario (p. ej., entradas frente a salidas o categorías principales) sin introducir colores ajenos a la marca.
 
-\- \*\*Particulares con proyectos técnicos:\*\* Propietarios de parcelas rurales o residenciales (excavación de piscinas, apertura de zanjas de acometida, limpieza de terrenos y arreglo de accesos).
+&#x20; - `#D96C21` (Naranja Arcilla) como color de énfasis puntual en estados seleccionados, botones activos o categorías destacadas.
+
+&#x20; - `#5F5148`, `#8C7E73` y `#CFC5BA` para ejes, etiquetas secundarias, divisores y bordes finos.
+
+\- \*\*Uso recomendado para KPIs positivos:\*\*
+
+&#x20; - `#4A752D` (Verde Oscuro) para texto e iconos de evolución favorable sobre fondos claros (mayor contraste de lectura).
+
+&#x20; - `#61993B` (Verde Fendt) para barras de acento lateral, indicadores gráficos y series de saldo o evolución positiva.
+
+&#x20; - `#8EC468` (Verde Claro) únicamente cuando un indicador positivo se muestre sobre un fondo oscuro `#3A2E26`.
+
+\- \*\*Uso recomendado para alertas:\*\*
+
+&#x20; - `#BA1A1A` (Rojo Alerta) reservado de forma estricta para alertas críticas, variaciones desfavorables o saldos negativos, con `#FFDAD6` como fondo sutil de resaltado si se usa formato condicional.
+
+&#x20; - `#D96C21` (Naranja Arcilla) para avisos preventivos o umbrales de atención intermedia (sin connotación de error crítico).
+
+\- \*\*Uso recomendado para fondos:\*\*
+
+&#x20; - `#F9F8F5` (Fondo Arena) como fondo principal del lienzo de página.
+
+&#x20; - `#FFFFFF` (Blanco) para el interior de tarjetas y contenedores visuales, generando contraste limpio sobre el fondo arena.
+
+&#x20; - `#F5F3ED` o `#EEEAE0` para áreas de filtros laterales, barras secundarias, cabeceras de matrices y filas alternas.
+
+&#x20; - `#3A2E26` (Marrón Tierra) para la franja superior de identidad o navegación, aportando anclaje visual.
 
 
 
@@ -86,177 +140,27 @@ Empresa industrial de \*\*servicios con maquinaria pesada propia\*\* que opera b
 
 
 
-\## 2. Branding visual
+\# 4. Tipografía
 
 
 
-El sistema visual oficial extraído de \[global.css](file:///c:/Users/alexj/Quintanamur-web/src/styles/global.css) sigue una arquitectura semántica tipo \*\*Material 3\*\* con codificación cromática directa por línea de negocio y soporte dual (Modo Claro cálido y Modo Noche industrial).
+\- \*\*Tipografía utilizada por la empresa:\*\* \*\*`Inter`\*\* en toda la web (pesos `400`, `500`, `600`, `700`, `800` y `900`), cargada localmente en el proyecto y usada con mayúsculas de espaciado amplio (`letter-spacing: 0.1em`) en etiquetas de categoría.
 
+\- \*\*Equivalente recomendado en Power BI:\*\*
 
+&#x20; - \*\*`Segoe UI`\*\* (familia completa: Regular, Semibold y Bold) como sustituto nativo universal garantizado en Power BI Desktop y Power BI Service sin problemas de renderizado.
 
-\### Colores corporativos principales (HEX)
+&#x20; - \*\*`DIN`\*\* como alternativa opcional exclusiva para los valores numéricos grandes de las tarjetas, por su alineación tabular y estética técnica.
 
+&#x20; - \*(Nota: si el informe se consume únicamente en equipos donde la fuente esté instalada, puede declararse `Inter` en el tema JSON con `Segoe UI` como respaldo).\*
 
+\- \*\*Aplicación recomendada:\*\*
 
-| Nombre oficial | Código HEX | Uso corporativo en marca y BI |
+&#x20; - \*\*Títulos de página y secciones:\*\* `Segoe UI Bold` (`16–20 pt`) en `#3A2E26` (o `#F9F8F5` sobre cabecera oscura). Etiquetas de categoría en `Segoe UI Semibold` (`9–10 pt`, \*\*MAYÚSCULAS\*\*) en `#B58753` o `#5F5148`.
 
-| :--- | :--- | :--- |
+&#x20; - \*\*Cifras principales en tarjetas:\*\* `DIN` o `Segoe UI Bold` (`24–28 pt`) en `#3A2E26`, con etiquetas descriptivas en `Segoe UI Semibold` (`9–10 pt`, mayúsculas) en `#5F5148`.
 
-| \*\*Verde Fendt\*\* \*(Primary)\* | `#61993B` | Color insignia principal · Identifica \*\*Servicios Agrícolas\*\*, resultados positivos y KPIs de rendimiento óptimo. |
-
-| \*\*Verde Oscuro\*\* \*(Primary Container)\* | `#4A752D` | Contenedores destacados, estados \*hover\* y series secundarias de la vertical agrícola. |
-
-| \*\*Ocre Seco / Tierra\*\* \*(Secondary)\* | `#B58753` | Color co-protagonista · Identifica \*\*Obra Civil y Excavaciones\*\*, barra de navegación y acentos estructurales. |
-
-| \*\*Marrón Tierra\*\* \*(On-Surface / Inverse)\* | `#3A2E26` | Tipografía principal, cabeceras oscuras, pies de página y sombras sólidas (reemplaza al negro puro para dar calidez). |
-
-
-
-\### Colores secundarios y de acento (HEX)
-
-
-
-| Nombre oficial | Código HEX | Uso corporativo en marca y BI |
-
-| :--- | :--- | :--- |
-
-| \*\*Naranja Arcilla\*\* \*(Tertiary)\* | `#D96C21` | Acciones clave (CTAs), etiquetas de \*\*Aperos / Maquinaria Heavy Duty\*\*, alertas preventivas o hitos destacados. |
-
-| \*\*Naranja Profundo\*\* \*(Tertiary Container)\* | `#BA5815` | Énfasis de alto contraste y series comparativas de costes variables/desgaste. |
-
-| \*\*Verde Claro Fijo\*\* \*(Primary Fixed)\* | `#8EC468` | Resaltes sobre fondos oscuros (`#3A2E26`) y variación positiva en modo oscuro. |
-
-| \*\*Ocre Claro\*\* \*(Secondary Container)\* | `#DEB583` | Rellenos suaves de áreas, bandas de objetivo y subcategorías de obra civil. |
-
-| \*\*Arena Polvo Cálido\*\* \*(Atmospheric Ramp)\* | `#D6C8B6` | Degradados de portada/hero y bandas de transición atmosférica. |
-
-
-
-\### Colores de apoyo y superficies (HEX)
-
-
-
-| Rol visual | Modo Claro (Recomendado BI) | Modo Noche (Alternativo) | Uso recomendado |
-
-| :--- | :--- | :--- | :--- |
-
-| \*\*Lienzo / Fondo general\*\* | `#F9F8F5` \*(Fondo Arena)\* | `#161311` | Fondo principal de página del informe. |
-
-| \*\*Superficie de tarjetas\*\* | `#FFFFFF` | `#1F1A16` | Fondo de tarjetas KPI y contenedores de gráficos. |
-
-| \*\*Contenedor sutil / Paneles\*\* | `#F5F3ED` / `#EEEAE0` | `#241F1B` / `#2C241F` | Panel lateral de filtros (\*slicers\*), cabeceras de tabla y totales. |
-
-| \*\*Texto secundario / Ejes\*\* | `#5F5148` | `#C2B6AB` | Subtítulos, leyendas, etiquetas de eje y notas al pie. |
-
-| \*\*Bordes y divisores\*\* | `#CFC5BA` / `#8C7E73` | `#3D342C` / `#82766B` | Contorno fino (`1 px`) de tarjetas y líneas de cuadrícula sutiles. |
-
-| \*\*Estado Error / Negativo\*\* | `#BA1A1A` \*(fondo `#FFDAD6`)\* | `#FF897D` | Desviaciones presupuestarias desfavorables, averías críticas o impagos. |
-
-
-
-\### Estilo visual predominante
-
-\- \*\*Estética «Neo-Industrial Terrosa de Precisión»:\*\* Huye del azul genérico de software financiero y del gris frío. Combina superficies cálidas color arena (`#F9F8F5`) y tarjetas blancas limpias con \*\*sombras sólidas geométricas sin difuminar\*\* (`sharp-shadow: 2px 2px 0px rgba(58, 46, 38, 0.12)`), que evocan solidez mecánica, acero y terreno compactado.
-
-\- \*\*Jerarquía tipográfica técnica:\*\* Uso sistemático de \*\*etiquetas superiores en mayúsculas con espaciado amplio\*\* (`UPPERCASE`, `letter-spacing: 0.1em`), titulares en negrita contundente y bloques muy ordenados con bordes bien definidos y acentos laterales de 4 px (`border-l-4`).
-
-\- \*\*Codificación cromática funcional:\*\* Cada color significa algo concreto en el negocio (\*\*Verde\*\* = Agrícola, \*\*Ocre\*\* = Obra Civil, \*\*Naranja Arcilla\*\* = Aperos/Desgaste/Acción, \*\*Marrón Tierra\*\* = Estructura/Gobierno).
-
-
-
-\### Recomendaciones para crear un tema Power BI consistente
-
-1\. \*\*No usar blanco puro (`#FFFFFF`) como fondo de lienzo:\*\* Configurar el fondo de página en \*\*Fondo Arena (`#F9F8F5`)\*\* y las tarjetas visuales en \*\*`#FFFFFF`\*\* con borde `#CFC5BA` (1 px) y radio `6–8 px`. Esto genera separación natural sin recargar el informe.
-
-2\. \*\*Alinear los colores de las series con el negocio desde `dataColors`:\*\* Fijar `#61993B` (Agrícola) y `#B58753` (Obra Civil) como posiciones 1 y 2 del tema para que cualquier gráfico segmentado por vertical adopte los colores corporativos automáticamente.
-
-3\. \*\*Reservar `#D96C21` y `#BA1A1A` para foco y excepción:\*\* Evitar que los gráficos se vuelvan «arcoíris»; el naranja arcilla debe dirigir la mirada a costes críticos, aperos o metas, y el rojo `#BA1A1A` únicamente a alertas reales.
-
-4\. \*\*Tema JSON listo para importar (`quintanamur-theme.json`):\*\*
-
-
-
-```json
-
-{
-
-&#x20; "name": "Quintanamur S.L. Executive",
-
-&#x20; "dataColors": \[
-
-&#x20;   "#61993B",
-
-&#x20;   "#B58753",
-
-&#x20;   "#3A2E26",
-
-&#x20;   "#D96C21",
-
-&#x20;   "#4A752D",
-
-&#x20;   "#DEB583",
-
-&#x20;   "#8C7E73",
-
-&#x20;   "#8EC468"
-
-&#x20; ],
-
-&#x20; "background": "#F9F8F5",
-
-&#x20; "foreground": "#3A2E26",
-
-&#x20; "tableAccent": "#B58753",
-
-&#x20; "good": "#4A752D",
-
-&#x20; "neutral": "#D96C21",
-
-&#x20; "bad": "#BA1A1A",
-
-&#x20; "maximum": "#4A752D",
-
-&#x20; "center": "#DEB583",
-
-&#x20; "minimum": "#BA1A1A",
-
-&#x20; "null": "#CFC5BA",
-
-&#x20; "visualStyles": {
-
-&#x20;   "\*": {
-
-&#x20;     "\*": {
-
-&#x20;       "background": \[{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
-
-&#x20;       "border": \[{ "show": true, "color": { "solid": { "color": "#CFC5BA" } }, "radius": 8 }],
-
-&#x20;       "dropShadow": \[{ "show": true, "color": { "solid": { "color": "#3A2E26" } }, "position": "Outer", "preset": "BottomRight" }],
-
-&#x20;       "title": \[{ "fontColor": { "solid": { "color": "#3A2E26" } }, "fontSize": 12, "fontFamily": "Segoe UI Semibold" }]
-
-&#x20;     }
-
-&#x20;   },
-
-&#x20;   "page": {
-
-&#x20;     "\*": {
-
-&#x20;       "background": \[{ "color": { "solid": { "color": "#F9F8F5" } }, "transparency": 0 }],
-
-&#x20;       "outspace": \[{ "color": { "solid": { "color": "#EEEAE0" } }, "transparency": 0 }]
-
-&#x20;     }
-
-&#x20;   }
-
-&#x20; }
-
-}
-
-```
+&#x20; - \*\*Texto general, tablas, leyendas y ejes:\*\* `Segoe UI` Regular (`9–10 pt`) en `#5F5148`, reservando `Segoe UI Semibold` para filas de total y cabeceras de tabla.
 
 
 
@@ -264,49 +168,31 @@ El sistema visual oficial extraído de \[global.css](file:///c:/Users/alexj/Quin
 
 
 
-\## 3. Identidad comunicativa
+\# 5. Logotipo
 
 
 
-\### Tono de comunicación
+\### Ubicación de archivos relevantes
 
-\- \*\*Directo, solvente y pragmático:\*\* Habla el idioma del campo y de la obra, sin artificios ni jerga corporativa vacía.
+\- \[favicon.svg](file:///c:/Users/alexj/Quintanamur-web/public/favicon.svg): Isotipo/monograma oficial en formato vectorial SVG — cuadrado con esquinas redondeadas en degradado ocre (`#B58753` → `#8F6535`) y letra \*\*`Q`\*\* en degradado vertical verde oscuro a negro (`#4A752D` → `#111111`).
 
-\- \*\*Técnico pero accesible:\*\* Acompaña cada promesa con datos concretos y verificables (`330 CV`, `hasta 35 cm`, `precisión RTK`, `radio de 60 km`, `< 24 h laborables`).
+\- \[icon-512.png](file:///c:/Users/alexj/Quintanamur-web/public/icon-512.png): Versión PNG de alta resolución (`512 × 512 px`), la opción más recomendable para importar directamente en Power BI Desktop sin pérdida de nitidez.
 
-\- \*\*Cercano y responsable:\*\* Transmite trato de tú a tú con quien toma decisiones y está a los mandos de la máquina.
+\- \[icon-192.png](file:///c:/Users/alexj/Quintanamur-web/public/icon-192.png) y \[apple-touch-icon.png](file:///c:/Users/alexj/Quintanamur-web/public/apple-touch-icon.png): Versiones PNG adicionales para usos compactos.
 
-
-
-\### Valores que transmite
-
-1\. \*\*Legado y arraigo local:\*\* Más de 25 años de trayectoria familiar en Yecla (desde el John Deere 7710 de Pepe en 1998 hasta el relevo generacional con Luis y Jose Gabriel en 2025).
-
-2\. \*\*Independencia y control total:\*\* Flota 100 % propia; no depende de terceros para cumplir un plazo.
-
-3\. \*\*Innovación práctica:\*\* Adopción temprana de tecnología que aporta rentabilidad real (molinos de piedra en FIMA 2001, GPS Topcon en 2012, digitalización de leads con PostGIS/BigQuery en 2025–2026).
-
-4\. \*\*Robustez y fiabilidad:\*\* Capacidad para afrontar terrenos extremos (roca caliza, desprendimientos, monte denso) con resultados limpios.
+\- \[Navbar.astro](file:///c:/Users/alexj/Quintanamur-web/src/components/Navbar.astro) y \[Footer.astro](file:///c:/Users/alexj/Quintanamur-web/src/components/Footer.astro): Referencias de cómo la marca compone su nombre tipográfico (`Quintanamur` / `Quintanamur S.L.`), ya que no existe un imagotipo horizontal SVG independiente.
 
 
 
-\### Conceptos clave asociados a la marca
+\### Recomendaciones de uso dentro del dashboard
 
-\- `100 % Maquinaria Propia` · `Sin Intermediarios`
+\- Colocar el isotipo (`icon-512.png`) en la \*\*esquina superior izquierda\*\* de la cabecera a un tamaño discreto (`32 × 32 px` o `36 × 36 px`), acompañado a su derecha por el nombre \*\*`QUINTANAMUR S.L.`\*\* en tipografía limpia y en negrita.
 
-\- `Versatilidad Operativa` · `Dualidad Obra \& Campo`
+\- Respetar un margen de respiro mínimo equivalente al 25 % del ancho del icono alrededor del logotipo.
 
-\- `De la Casa Quintana a la Alta Tecnología`
+\- Mantener la proporción `1:1` sin deformarlo, sin aplicar filtros de color sobre el degradado original y sin colocarlo sobre fondos con textura o ruido visual.
 
-\- `Potencia Alemana y Precisión Satelital RTK`
-
-\- `Arraigo en el Altiplano (Yecla · Jumilla · Villena)`
-
-
-
-> \[!TIP]
-
-> \*\*Aplicación en Power BI:\*\* Los títulos de página y encabezados de sección deben reflejar este mismo lenguaje directo y orientado a resultados (p. ej., \*"Rentabilidad de Flota Propia"\*, \*"Mix Obra Civil vs. Campo"\*, \*"Cobertura y Demanda 60 km"\*) en lugar de etiquetas genéricas de plantilla (\*"Overview"\*, \*"Analytics"\*).
+\- Usarlo sobre la cabecera en `#3A2E26` o sobre fondo `#F9F8F5`, donde el marco ocre `#B58753` mantiene un contraste óptimo.
 
 
 
@@ -314,67 +200,35 @@ El sistema visual oficial extraído de \[global.css](file:///c:/Users/alexj/Quin
 
 
 
-\## 4. Elementos visuales reutilizables
+\# 6. Estilo visual recomendado
 
 
 
-\### Logotipos disponibles
+\- \*\*Aspecto visual general:\*\* Estilo \*\*corporativo-industrial sobrio y cálido\*\* basado en contenedores blancos definidos sobre un lienzo arena (`#F9F8F5`), líneas limpias, abundante espacio en blanco y jerarquía tipográfica muy marcada. Reproduce el lenguaje visual de la web: superficies ordenadas, bordes sutiles y sombras geométricas discretas en tono tierra.
 
-\- \*\*Isotipo / Monograma oficial:\*\* Disponible en SVG vectorial (\[favicon.svg](file:///c:/Users/alexj/Quintanamur-web/public/favicon.svg)) y PNG de alta resolución (`icon-192.png`, `icon-512.png`). Consiste en un cuadrado de esquinas redondeadas con degradado ocre (`#B58753` → `#8F6535`) y una letra \*\*`Q`\*\* en \*\*Inter Black (900)\*\* con degradado vertical de verde oscuro (`#4A752D`) a negro (`#111111`).
+\- \*\*Sensaciones que debe transmitir:\*\* Control financiero, seriedad empresarial, claridad inmediata, solidez patrimonial y cercanía profesional. Debe sentirse como una herramienta de gestión propia de dirección, no como una plantilla estándar de oficina bancaria.
 
-\- \*\*Wordmark tipográfico:\*\* `Quintanamur` / `Quintanamur S.L.` compuesto en `Inter Bold` (`#FFFFFF` sobre barra `#B58753`, o `#8EC468` sobre `#3A2E26`).
+\- \*\*Elementos visuales recomendados:\*\*
 
-\- \*\*Recomendación de uso en BI:\*\* Al no existir un imagotipo horizontal único en archivo independiente, combinar el isotipo `Q` (32×32 px o 40×40 px) a la izquierda + wordmark \*\*`QUINTANAMUR S.L.`\*\* en la cabecera superior izquierda de todas las páginas del dashboard.
+&#x20; - Tarjetas blancas con borde fino (`1 px` en `#CFC5BA`), esquinas moderadamente redondeadas (`6–8 px`) y sombra ligera hacia abajo-derecha en `#3A2E26` (evocando la sombra sólida `sharp-shadow` de la web).
 
+&#x20; - Barras de acento finas (`3–4 px`) en verde (`#61993B`) u ocre (`#B58753`) para diferenciar bloques temáticos sin rellenar fondos completos de color.
 
+&#x20; - Divisores horizontales muy sutiles (`#E7E2D6`) para separar la zona de cabecera, la fila de resumen y el cuerpo analítico.
 
-\### Iconografía utilizada
+&#x20; - Iconografía lineal sobria (estilo \*Material Symbols Outlined\*, trazo fino y monocromático) únicamente como apoyo a la navegación o encabezados.
 
-\- \*\*Librería principal:\*\* \*\*Google Material Symbols Outlined\*\* (trazo geométrico limpio, con relleno `FILL 1` en iconos de acción). Iconos clave ya asociados a cada dominio en la web:
+\- \*\*Elementos visuales a evitar:\*\*
 
-&#x20; - Flota / Agrícola: `agriculture`, `precision\_manufacturing`, `satellite\_alt`, `landscape`, `yard`, `bolt`
+&#x20; - Paletas azules, cian o moradas ajenas a la marca.
 
-&#x20; - Obra Civil / Retropala: `engineering`, `forklift`, `alt\_route`, `forest`, `build\_circle`
+&#x20; - Fondos con fotografías recargadas detrás de gráficos o tablas financieras.
 
-&#x20; - Negocio / Cobertura: `handshake`, `verified`, `sync\_alt`, `my\_location`, `pin\_drop`
+&#x20; - Degradados estridentes, efectos 3D, sombras muy difuminadas y oscuras o bordes gruesos.
 
-\- \*\*Iconografía SVG a medida\*\* (presentes en \[index.astro](file:///c:/Users/alexj/Quintanamur-web/src/pages/index.astro)): 3 iconos lineales exclusivos (`stroke-width: 2`) de \*\*roca fracturada con granos de trituración\*\*, \*\*surcos rectos de arado en perspectiva\*\* y \*\*retroexcavadora\*\*. Son ideales para exportar como SVG pequeños en los botones de navegación de Power BI.
+&#x20; - Saturación de color en tablas (usar sombreado alterno muy suave `#F5F3ED` en lugar de bloques intensos).
 
-
-
-\### Fotografías predominantes
-
-El repositorio dispone de una galería fotográfica documental propia en alta calidad (formato `.webp`, en `public/images/`):
-
-\- \*\*Portadas panorámicas ideales para Cover / Banner de Power BI:\*\*
-
-&#x20; - `public/images/maquinaria/tractores/hero-flota-bg.webp` (flota de tractores en campo).
-
-&#x20; - `public/images/servicios/obra-civil/hero-obra-civil-bg.webp` y `public/images/servicios/agricola/hero-agricola-bg.webp`.
-
-&#x20; - `public/images/sobre-nosotros/historia-2025-quintanamur.webp` (maquinaria pesada en obra civil).
-
-&#x20; - `public/images/contacto/hero-contacto-bg.webp`.
-
-\- \*\*Fichas de activos (reutilizables como imágenes dinámicas en tooltips o tablas de flota en Power BI mediante URL de imagen):\*\*
-
-&#x20; - Tractores: Fendt 933, Fendt 930, Fendt 722, Fendt 211, John Deere 7710.
-
-&#x20; - Retropala mixta (`retropala-trinity.webp`).
-
-&#x20; - 7 aperos recortados sobre fondo limpio (Bugnot 52, Pierres \& Cailloux, Fresadora FI-IVAN, TFT Cancela, Rastrillo hilerador, Topo subsolador, Arado de desfonde) y cabina GPS Topcon.
-
-
-
-\### Elementos gráficos representativos del negocio
-
-\- \*\*Bandas de acento lateral (`4 px`)\*\* en verde o ocre para identificar inmediatamente el sector de una tarjeta o bloque.
-
-\- \*\*Badges técnicos compactos\*\* (píldoras con borde `#CFC5BA` sobre `#EEEAE0`) para mostrar contexto rápido (`330 CV`, `Radio ≤ 60 km`, `Obra Civil`).
-
-\- \*\*Mapas de cobertura radial (60 km / 100 km desde Yecla):\*\* Recurso visual muy reconocible de la web (`/contacto`) que encaja de forma natural con el mapa geoespacial en Power BI.
-
-\- \*\*Línea de fases / progreso\*\* (Paso 1 → Paso 2 → Paso 3) aplicable al seguimiento de estado de obras y embudo de presupuestos.
+&#x20; - Gráficos circulares/anillo con demasiadas categorías o elementos decorativos que no aporten lectura financiera.
 
 
 
@@ -382,73 +236,91 @@ El repositorio dispone de una galería fotográfica documental propia en alta ca
 
 
 
-\## 5. Contexto de negocio
+\# 7. Recomendaciones específicas para Power BI
 
 
 
-Una empresa con el perfil de \*\*Quintanamur S.L.\*\* (flota propia de alto CAPEX, operación intensiva en combustible y desgaste mecánico, dualidad Obra Civil + Agricultura y expansión desde 2025) necesita conectar tres dimensiones en Power BI: \*\*Finanzas\*\*, \*\*Flota/Operaciones\*\* y \*\*Demanda Comercial Geoespacial\*\* (aprovechando además el \*pipeline\* ya documentado en el repositorio: `Neon Postgres + PostGIS → BigQuery → Power BI`).
+\### Paleta de colores
+
+Configurar un tema JSON personalizado con la siguiente secuencia de `dataColors` pensada para mantener coherencia en cualquier visual financiero:
+
+1\. `#61993B` \*(Verde Fendt — serie principal / positiva)\*
+
+2\. `#B58753` \*(Ocre Seco — serie secundaria / comparativa)\*
+
+3\. `#3A2E26` \*(Marrón Tierra — acumulados / líneas de saldo o total)\*
+
+4\. `#D96C21` \*(Naranja Arcilla — énfasis / partidas destacadas)\*
+
+5\. `#4A752D` \*(Verde Oscuro — subcategoría de apoyo 1)\*
+
+6\. `#DEB583` \*(Ocre Claro — periodo anterior / referencia)\*
+
+7\. `#8C7E73` \*(Gris Piedra — categorías residuales / «Otros»)\*
+
+8\. `#BA1A1A` \*(Rojo Alerta — reservado exclusivamente a valores negativos o alertas)\*
 
 
 
-\### Indicadores ejecutivos (Dirección General)
+\### Tarjetas KPI
+
+\- Utilizar el visual \*\*Tarjeta (nueva)\*\* con fondo `#FFFFFF`, borde `1 px` en `#CFC5BA`, radio de esquina `8 px` y relleno interno equilibrado (`12–16 px`).
+
+\- Activar la \*\*barra de acento izquierda\*\* (`4 px`) con color corporativo coherente según el rol de la tarjeta (`#61993B`, `#B58753`, `#3A2E26` o `#D96C21`).
+
+\- Mantener una jerarquía estricta: etiqueta superior en MAYÚSCULAS (`9–10 pt`, `#5F5148`), valor principal alineado a la izquierda (`24–28 pt`, `#3A2E26`) y referencia comparativa secundaria en la línea inferior con color semántico (`#4A752D` o `#BA1A1A`).
+
+\- Evitar iconos grandes o fondos de tarjeta rellenos de color sólido que dificulten la lectura rápida.
 
 
 
-| Área | KPI Ejecutivo | Propósito de decisión |
+\### Diseño de páginas
 
-| :--- | :--- | :--- |
+\- Formato panorámico \*\*16:9\*\* (`1280 × 720 px` o `1920 × 1080 px`) con márgenes exteriores consistentes (`16–20 px`) y separación uniforme entre contenedores (`12–16 px`).
 
-| \*\*Crecimiento y Mix\*\* | \*\*Facturación Total y Mix % Obra Civil vs. Agrícola\*\* | Medir la consolidación del salto a obra civil (2025+) y la desestacionalización del negocio respecto a campañas agrícolas. |
+\- Organizar cada página en tres franjas claras: \*\*cabecera fija\*\* (identidad, título de página y segmentadores temporales/bancarios), \*\*banda superior de resumen\*\* y \*\*área principal de análisis\*\* con un máximo de 3 a 4 visuales bien espaciados por vista.
 
-| \*\*Rentabilidad\*\* | \*\*Margen Bruto (€ y %) y EBITDA\*\* por vertical y por obra | Detectar qué servicios generan mayor contribución real (p. ej., despedregado o plantación GPS vs. excavación por horas). |
-
-| \*\*Retorno de Activos\*\* | \*\*ROA / Contribución Neta por Máquina Propia\*\* | Evaluar si cada tractor (Fendt 933, 930, 722, 211, JD 7710) y la retropala cubren holgadamente amortización + financiación + mantenimiento. |
-
-| \*\*Tesorería y Riesgo\*\* | \*\*Flujo de Caja Operativo, Saldo Pendiente de Cobro y DSO (días)\*\* | Controlar tensiones de liquidez típicas de constructoras, subcontrataciones de obra civil y pagos aplazados en agricultura. |
-
-| \*\*Capacidad y Cartera\*\* | \*\*Backlog (Obra Contratada Pendiente) y % Ocupación Flota\*\* | Anticipar cuellos de botella en picos de campaña o capacidad ociosa para decidir nuevas inversiones en aperos/personal. |
-
-| \*\*Conversión Comercial\*\* | \*\*Tasa de Conversión de Presupuestos, Ticket Medio y SLA < 24 h\*\* | Explotar directamente los leads web (`raw\_leads`) cruzados con presupuestos aceptados y facturación real. |
+\- Mantener exactamente las mismas posiciones de cabecera, filtros y márgenes en todas las páginas para evitar saltos visuales al navegar.
 
 
 
-\### Indicadores operativos (Control de Obra y Parque de Maquinaria)
+\### Fondo
+
+\- Definir el \*\*fondo del lienzo\*\* en `#F9F8F5` (Fondo Arena) y el \*\*área externa (\*wallpaper\*)\*\* en `#EEEAE0`, logrando integración limpia en pantalla completa.
+
+\- Si se diseña una plantilla de fondo estática (SVG/PNG) para bloquear la retícula, usar únicamente formas geométricas planas en `#F9F8F5`, `#3A2E26` (franja superior) y `#F5F3ED` (zona de filtros), manteniendo los contenedores de gráficos ligeros y sin texturas.
 
 
 
-| Dimensión | KPI Operativo | Granularidad recomendada |
+\### Navegación
 
-| :--- | :--- | :--- |
+\- Integrar una \*\*barra de navegación horizontal\*\* en la franja superior (`#3A2E26`) o un \*\*panel lateral izquierdo compacto\*\* (`#F5F3ED`, ancho `160–180 px` con borde derecho `#CFC5BA`) mediante el visual nativo \*\*Navegador de páginas\*\*.
 
-| \*\*Productividad Técnica\*\* | \*\*Ingreso y Coste por Hora Efectiva (€/h) y por Unidad de Obra (€/ha, €/ml, €/m³)\*\* | Por servicio (`despedregado`, `plantacion-gps`, `caminos-rurales`, `desbroce-forestal`, `excavaciones`) y máquina. |
+\- Estilizar los botones de navegación con tres estados claros:
 
-| \*\*Eficiencia Energética\*\* | \*\*Consumo de Gasóleo (L/h y L/ha) y % Coste Combustible s/ Facturación\*\* | Por tractor + apero acoplado (clave en cargas extremas como Fendt 933 + FI-IVAN / TFT Cancela). |
+&#x20; - \*\*Por defecto:\*\* texto `#5F5148` (sobre claro) o `#E7E2D6` (sobre oscuro), sin relleno.
 
-| \*\*Disponibilidad Mecánica\*\* | \*\*% Disponibilidad de Flota, Horas de Parada por Avería y MTBF\*\* | Por máquina y apero de alto desgaste (molinos Bugnot/Kirpy, fresadora, trituradora forestal). |
+&#x20; - \*\*Al pasar el cursor (\*Hover\*):\*\* relleno sutil `#EEEAE0` (o blanco al 10 % sobre oscuro).
 
-| \*\*Eficiencia Logística\*\* | \*\*Ratio Horas Facturables vs. Horas de Desplazamiento y Km desde Base (Yecla)\*\* | Segmentado por zona: `≤ 60 km (Zona Directa)` vs. `> 60 km (Gran Proyecto: Alicante/Albacete)`. |
+&#x20; - \*\*Seleccionado:\*\* barra inferior o izquierda en `#61993B` u `#B58753`, texto en negrita y mayor contraste.
 
-| \*\*Calidad y Cumplimiento\*\* | \*\*Desviación de Horas Presupuestadas vs. Reales (%) y Cumplimiento de Plazos (%)\*\* | Por proyecto, cliente y operario responsable. |
-
-
-
-\### Categorías de gasto previsiblemente relevantes
+\- Ocultar las pestañas nativas inferiores en Power BI Service para reforzar la experiencia de aplicación corporativa propia.
 
 
 
-1\. \*\*Combustible, AdBlue y Lubricantes (Coste variable nº 1):\*\* Gasóleo bonificado agrícola vs. gasóleo de obra civil/viales (control fiscal diferenciado imprescindible), aceites de motor e hidráulicos de alta presión.
+\### Estilo gráfico
 
-2\. \*\*Fungibles y Elementos de Desgaste Extremo:\*\* Martillos y picas de carburo de tungsteno (fresadora FI-IVAN, molinos de piedra, trituradora forestal TFT Cancela), rejas y vertederas de arado, cuchillas, cazos y neumáticos agrícolas/industriales de gran formato.
+\- \*\*Títulos de visuales:\*\* Alineados a la izquierda, `Segoe UI Semibold` (`11–12 pt`, `#3A2E26`), sin recuadros de color pesados detrás del título.
 
-3\. \*\*Mantenimiento Preventivo, Averías y Tecnología:\*\* Revisiones oficiales Fendt/John Deere/Caterpillar, latiguillos y bombas hidráulicas, soldadura/calderería de aperos y suscripciones/calibración de señal \*\*GPS Topcon RTK\*\*.
+\- \*\*Ejes y cuadrículas:\*\* Eliminar líneas de cuadrícula verticales; mantener únicamente líneas horizontales discontinuas muy tenues en `#E7E2D6` y etiquetas de eje en `#5F5148` (`9 pt`).
 
-4\. \*\*Amortización y Financiación de Flota (CAPEX):\*\* Cuotas de \*leasing\*/préstamos y amortización contable de tractores de alta potencia, retropala y parque de aperos.
+\- \*\*Barras y columnas:\*\* Esquinas ligeramente redondeadas (`3–4 px`), espaciado generoso entre categorías y etiquetas de datos directas para reducir la dependencia del eje Y.
 
-5\. \*\*Logística y Transporte Especial:\*\* Traslado de maquinaria pesada en góndola (propia o externa), permisos de circulación especial y desplazamientos a obras fuera del radio de 60 km.
+\- \*\*Líneas:\*\* Trazo limpio (`2–3 px`) en `#3A2E26` o `#61993B`, marcadores discretos solo cuando hay pocos puntos temporales y relleno de área muy tenue (transparencia `85–90 %`) si se utiliza gráfico de área.
 
-6\. \*\*Personal Operativo y Estructura de Campo:\*\* Nóminas de operarios especializados, Seguridad Social, dietas, formación en PRL y EPIS.
+\- \*\*Tablas y matrices:\*\* Cabecera en `#3A2E26` con texto `#F9F8F5`, filas alternas `#FFFFFF` y `#F5F3ED`, líneas de cuadrícula horizontales finas en `#E7E2D6` y fila de total destacada con borde superior en `#B58753`.
 
-7\. \*\*Seguros, Tasas y Gastos Generales:\*\* Seguros de Responsabilidad Civil (obra civil y explotación agrícola), seguro de maquinaria, ITV/ROMA, asesoría fiscal/laboral, telefonía y plataforma digital.
+\- \*\*Segmentadores (\*Slicers\*):\*\* Estilo desplegable o botones tipo píldora compacta con borde `#CFC5BA`, fondo `#FFFFFF` y estado activo en `#61993B` o `#B58753` con texto `#FFFFFF`.
 
 
 
@@ -456,223 +328,11 @@ Una empresa con el perfil de \*\*Quintanamur S.L.\*\* (flota propia de alto CAPE
 
 
 
-\## 6. Recomendaciones para Power BI
+\# 8. Resultado final
 
 
 
-\### Diseño recomendado de portada (\*Cover Page\*)
-
-\- \*\*Formato de lienzo:\*\* `16:9` (`1280 × 720 px` estándar o `1920 × 1080 px` para pantallas ejecutivas).
-
-\- \*\*Composición visual (inspirada en el Hero de `quintanamur.es`):\*\*
-
-&#x20; - \*\*Mitad derecha / Fondo:\*\* Fotografía real de la flota (`hero-flota-bg.webp` o `historia-2025-quintanamur.webp`) con degradado suave hacia la izquierda en \*\*Marrón Oscuro (`#100D0B` al 92 %)\*\* para modo ejecutivo oscuro, o \*\*Arena Polvo (`#D6C8B6` al 90 %)\*\* para modo claro corporativo.
-
-&#x20; - \*\*Bloque izquierdo (identidad):\*\* Isotipo \*\*`Q`\*\* + título \*\*`QUINTANAMUR S.L.`\*\* + subtítulo \*"Cuadro de Mando Financiero y Operativo · Obra Civil \& Servicios Agrícolas"\* + línea divisoria de acento en ocre (`#B58753`).
-
-&#x20; - \*\*Bloque central-inferior (navegación por tarjetas):\*\* 4 a 5 botones con estilo tarjeta (`#FFFFFF`, borde `#CFC5BA`, sombra sólida `2px 2px` y barra lateral de color) para acceder directamente a cada vista:
-
-&#x20;   1. \*\*Dirección Ejecutiva (P\&L y Caja)\*\* — acento `#3A2E26`
-
-&#x20;   2. \*\*Rentabilidad Obra Civil vs. Agrícola\*\* — acento dual `#B58753` / `#61993B`
-
-&#x20;   3. \*\*Flota Propia y Costes Operativos\*\* — acento `#D96C21`
-
-&#x20;   4. \*\*Cobertura 60 km y Embudo Comercial\*\* — acento `#61993B`
-
-&#x20; - \*\*Pie de portada:\*\* Fecha y hora de última actualización del modelo de datos (`Last Refresh`) y periodo fiscal activo.
-
-
-
-\### Paleta de colores sugerida (Mapa de aplicación)
-
-
-
-| Orden | Color | HEX | Aplicación exacta en visuales |
-
-| :---: | :--- | :--- | :--- |
-
-| 1 | \*\*Verde Fendt\*\* | `#61993B` | Vertical \*\*Servicios Agrícolas\*\*, ingresos, cumplimiento de objetivo. |
-
-| 2 | \*\*Ocre Tierra\*\* | `#B58753` | Vertical \*\*Obra Civil\*\*, presupuesto/objetivo comparativo, cabeceras de tabla. |
-
-| 3 | \*\*Marrón Tierra\*\* | `#3A2E26` | Totales consolidados, línea de Margen/EBITDA %, textos principales. |
-
-| 4 | \*\*Naranja Arcilla\*\* | `#D96C21` | \*\*Gastos variables críticos\*\* (combustible/desgaste), aperos, alertas de atención. |
-
-| 5 | \*\*Verde Oscuro\*\* | `#4A752D` | Beneficio neto / variaciones positivas destacadas. |
-
-| 6 | \*\*Ocre Claro\*\* | `#DEB583` | Año anterior (LY) o referencia histórica en barras agrupadas. |
-
-| 7 | \*\*Gris Piedra\*\* | `#8C7E73` | Gastos generales / estructura / categorías secundarias («Otros»). |
-
-| 8 | \*\*Rojo Alerta\*\* | `#BA1A1A` | Exclusivo para desviaciones negativas, pérdidas o impagos vencidos. |
-
-
-
-\### Tipografías recomendadas
-
-La web utiliza \*\*`Inter`\*\* en todos sus pesos (400–900). Dado que Power BI Service no garantiza el renderizado de fuentes personalizadas si no están instaladas en el equipo cliente, se recomienda la siguiente equivalencia profesional:
-
-
-
-| Elemento del Dashboard | Fuente recomendada en Power BI | Tamaño / Estilo | Color |
-
-| :--- | :--- | :--- | :--- |
-
-| \*\*Título de página / Marca\*\* | `Segoe UI Bold` \*(o `Inter Bold` si se despliega en equipos controlados)\* | `18–20 pt`, Bold | `#3A2E26` (o `#FFFFFF` en cabecera oscura) |
-
-| \*\*Etiquetas de sección / Categoría\*\* | `Segoe UI Semibold` | `9–10 pt`, \*\*MAYÚSCULAS\*\* | `#B58753` o `#5F5148` |
-
-| \*\*Título de gráfico / Tarjeta\*\* | `Segoe UI Semibold` | `11–12 pt` | `#3A2E26` |
-
-| \*\*Valor principal de KPI\*\* | `DIN` \*(números tabulares limpios)\* o `Segoe UI Bold` | `24–28 pt`, Bold | `#3A2E26` |
-
-| \*\*Subtítulo / Variación KPI\*\* | `Segoe UI` | `9–10 pt`, Semibold | `#4A752D` (positivo) / `#BA1A1A` (negativo) |
-
-| \*\*Ejes, tablas y notas\*\* | `Segoe UI` | `9–10 pt`, Regular | `#5F5148` |
-
-
-
-\### Estilo de tarjetas KPI
-
-Utilizar el objeto visual \*\*Tarjeta (nueva) / New Card\*\* de Power BI para replicar el sistema de tarjetas de la web:
-
-\- \*\*Contenedor:\*\* Fondo `#FFFFFF`, borde `1 px` `#CFC5BA`, esquinas redondeadas `8 px`, sombra sutil inferior-derecha en `#3A2E26` (transparencia `85 %`, desenfoque mínimo `2 px` para emular `.sharp-shadow`).
-
-\- \*\*Barra de acento (Accent Bar):\*\* Activada en el lado izquierdo (`4 px`) con color semántico según bloque (`#61993B` ingresos/agrícola, `#B58753` obra civil, `#D96C21` gastos/flota, `#3A2E26` consolidado).
-
-\- \*\*Contenido estructurado en 3 niveles:\*\*
-
-&#x20; 1. \*\*Etiqueta superior\*\* en MAYÚSCULAS (`FACTURACIÓN YTD`, `MARGEN EBITDA`, `COSTE GASÓLEO / H`).
-
-&#x20; 2. \*\*Dato principal\*\* con formato compacto limpio (`€ 1,24 M`, `28,4 %`, `78 %`).
-
-&#x20; 3. \*\*Etiqueta de referencia\*\* inferior con variación vs. año anterior o presupuesto (`▲ +12,4 % vs. Presupuesto`) y mini \*sparkline\* de tendencia mensual en `#61993B` o `#B58753`.
-
-
-
-\### Estilo de gráficos
-
-\- \*\*Limpieza visual ante todo:\*\* Eliminar títulos de eje redundantes cuando el título del gráfico ya indica la unidad (p. ej., \*"Evolución Mensual de Facturación y Margen (k€)"\*).
-
-\- \*\*Cuadrículas y ejes:\*\* Líneas de cuadrícula horizontales muy tenues (`#E7E2D6`, estilo discontinuo), sin cuadrículas verticales.
-
-\- \*\*Gráficos recomendados por caso de uso:\*\*
-
-&#x20; - \*\*Gráfico combinado (Barras apiladas + Línea):\*\* Facturación mensual dividida en \*\*Agrícola (`#61993B`)\*\* + \*\*Obra Civil (`#B58753`)\*\* con línea superpuesta de \*\*% Margen Bruto (`#3A2E26`)\*\*.
-
-&#x20; - \*\*Gráfico de cascada (\*Waterfall\*):\*\* Puente de resultados de \*\*Ingresos → Costes Directos (Combustible, Desgaste, Personal Obra) → Margen Bruto → Estructura/Amortización → EBITDA\*\*.
-
-&#x20; - \*\*Gráfico de dispersión (\*Scatter Plot\*):\*\* \*\*Horas Facturadas (eje X)\*\* vs. \*\*Margen por Hora €/h (eje Y)\*\* y tamaño de burbuja = \*\*Ingresos Totales\*\*, permitiendo ubicar cada tractor/retropala en cuadrantes de rendimiento.
-
-&#x20; - \*\*Barras horizontales ordenadas:\*\* Desglose de \*\*Top Categorías de Gasto\*\* y \*\*Rentabilidad por Servicio\*\* (ordenado de mayor a menor, con etiquetas de datos al final de cada barra).
-
-&#x20; - \*\*Mapa interactivo (Azure Maps):\*\* Distribución de obras y leads alrededor de \*\*Yecla (38.6137, -1.1136)\*\* diferenciando color por vertical y resaltando el área de cobertura directa de 60 km.
-
-&#x20; - \*\*Matriz ejecutiva (Cuenta de Resultados P\&L):\*\* Cabecera en `#3A2E26` con texto `#F9F8F5`, filas alternas `#FFFFFF` / `#F5F3ED`, formato condicional sutil con iconos de flecha en la columna `% Desv. Presupuesto`.
-
-
-
-\### Estructura visual para un dashboard financiero ejecutivo
-
-
-
-```mermaid
-
-flowchart TD
-
-&#x20;   subgraph Header\["Barra Superior Corporativa (#3A2E26 · 56px)"]
-
-&#x20;       H1\["Isotipo Q + QUINTANAMUR S.L."]
-
-&#x20;       H2\["Navegacion: Ejecutivo | P\&L | Flota | Cobertura"]
-
-&#x20;       H3\["Filtros: Ejercicio | Mes | Vertical (Obra / Campo)"]
-
-&#x20;   end
-
-
-
-&#x20;   subgraph Row1\["Fila 1: Banda de 5 Tarjetas KPI Ejecutivas (Altura 18%)"]
-
-&#x20;       K1\["Facturacion YTD (+% vs PPTO)"]
-
-&#x20;       K2\["Margen Bruto % y EUR"]
-
-&#x20;       K3\["EBITDA Operativo"]
-
-&#x20;       K4\["Flujo de Caja / DSO Cobro"]
-
-&#x20;       K5\["Utilizacion de Flota Propia %"]
-
-&#x20;   end
-
-
-
-&#x20;   subgraph Row2\["Fila 2: Analitica Principal (Altura 42%)"]
-
-&#x20;       C1\["Izquierda (60%): Evolucion Mensual Facturacion Obra vs Campo + Linea Margen %"]
-
-&#x20;       C2\["Derecha (40%): Cascada P\&L (Ingresos -> Gasoleo/Desgaste -> Estructura -> EBITDA)"]
-
-&#x20;   end
-
-
-
-&#x20;   subgraph Row3\["Fila 3: Detalle Operativo-Financiero (Altura 32%)"]
-
-&#x20;       B1\["Izquierda (35%): Top Partidas de Gasto (Barras Horizontales + Desv. %)"]
-
-&#x20;       B2\["Centro (35%): Rentabilidad por Maquina / Servicio (Matriz con Barras de Datos)"]
-
-&#x20;       B3\["Derecha (30%): Alertas Financieras y Cobertura 60 km (Impagos, Coste/h, Leads)"]
-
-&#x20;   end
-
-
-
-&#x20;   Header --> Row1 --> Row2 --> Row3
-
-```
-
-
-
-\*\*Distribución recomendada de páginas del informe completo (5 vistas):\*\*
-
-1\. \*\*Portada Ejecutiva:\*\* Acceso visual y contexto de actualización.
-
-2\. \*\*Resumen Financiero Ejecutivo:\*\* Vista de 1 página para dirección (diagrama anterior).
-
-3\. \*\*Cuenta de Resultados (P\&L) y Tesorería:\*\* Matriz contable interactiva, desviación Real vs. Presupuesto, vencimientos de cobro/pago y previsión de caja.
-
-4\. \*\*Flota Propia y Rentabilidad Operativa:\*\* Ficha por máquina (con imagen real de cada tractor/retropala), €/h, consumo de gasóleo, coste de desgaste de aperos y horas de parada.
-
-5\. \*\*Comercial y Geointeligencia (Neon + BigQuery):\*\* Embudo de leads web, tiempo de respuesta, mapa radial de 60 km desde Yecla y rentabilidad de desplazamientos a Alicante/Albacete.
-
-
-
-\---
-
-
-
-\## 7. Entregable final — Resumen ejecutivo de diseño
-
-
-
-Para que este dashboard en Power BI se perciba de inmediato como \*\*una herramienta desarrollada exclusivamente para Quintanamur S.L.\*\* —y no como una plantilla corporativa genérica—, debe construirse sobre cinco pilares de diseño inconfundibles:
-
-
-
-1\. \*\*Identidad terrosa y mecánica en lugar de azul corporativo:\*\* Sustituir el clásico fondo gris-blanco y azul eléctrico de Power BI por un \*\*lienzo cálido color Fondo Arena (`#F9F8F5`)\*\*, tarjetas blancas con \*\*borde fino (`#CFC5BA`)\*\*, tipografía en \*\*Marrón Tierra (`#3A2E26`)\*\* y una \*\*cabecera de gobierno en Marrón Tierra u Ocre (`#B58753`)\*\* presidida por el isotipo \*\*`Q`\*\*.
-
-2\. \*\*Dualidad cromática con significado de negocio:\*\* Cada vez que la dirección vea \*\*Verde Fendt (`#61993B`)\*\*, sabrá sin leer la leyenda que corresponde a \*\*Servicios Agrícolas\*\*; cada vez que vea \*\*Ocre Seco (`#B58753`)\*\*, identificará \*\*Obra Civil y Excavaciones\*\*; y el \*\*Naranja Arcilla (`#D96C21`)\*\* señalará \*\*aperos pesados, consumo/desgaste o foco de acción\*\*.
-
-3\. \*\*Carácter visual coherente con la web (`sharp-shadow` + etiquetas técnicas):\*\* Aplicar barras laterales de acento de `4 px` en las tarjetas KPI, encabezados de categoría en \*\*MAYÚSCULAS\*\* limpias y sombras geométricas discretas que reproduzcan el tacto sólido y preciso de `quintanamur.es`.
-
-4\. \*\*Activo real en el centro de los datos:\*\* Incorporar las \*\*fotografías reales de la flota\*\* en la portada y en la vista de rentabilidad por máquina (Fendt 933/930/722/211, John Deere 7710, Retropala mixta), junto con el \*\*mapa de radio de 60 km desde Yecla\*\* conectado a la captura de leads de la web.
-
-5\. \*\*Enfoque en los verdaderos impulsores del margen:\*\* Poner en primer plano las palancas que determinan el éxito financiero de Quintanamur S.L.: el \*\*equilibrio Obra Civil vs. Campo\*\*, la \*\*rentabilidad real por hora de máquina propia\*\* (descontando gasóleo, martillos de tungsteno, mantenimiento y financiación) y el \*\*control de caja/cobros\*\* para sostener el crecimiento de la nueva etapa societaria iniciada en 2025.
+Para que el informe financiero en Power BI se perciba inmediatamente como una herramienta desarrollada a medida para \*\*Quintanamur S.L.\*\* —y no como un dashboard genérico—, la clave reside en trasladar con disciplina tres rasgos propios de su identidad web al entorno analítico: \*\*su paleta terrosa y natural\*\* (lienzo Fondo Arena `#F9F8F5`, contenedores blancos `#FFFFFF`, textos en Marrón Tierra `#3A2E26` y acentos exclusivamente en Verde Fendt `#61993B`, Ocre Seco `#B58753` y Naranja Arcilla `#D96C21`), \*\*su presencia de marca limpia en cabecera\*\* (isotipo \*\*`Q`\*\* + wordmark sobre estructura fija y navegación propia sin pestañas genéricas) y \*\*su rigor visual sobrio\*\* (tipografía clara, tarjetas bien delimitadas con barra de acento lateral, gráficos despejados sin ruido y uso estricto del rojo `#BA1A1A` solo para alertas reales). Con esta consistencia visual, cualquier persona de la dirección reconocerá la identidad de Quintanamur S.L. en el primer vistazo y podrá interpretar sus movimientos bancarios con la misma claridad, robustez y solvencia que proyecta la empresa.
 
 
 

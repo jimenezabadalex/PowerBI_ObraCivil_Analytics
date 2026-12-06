@@ -173,6 +173,31 @@ Controlar gastos financieros y operativos asociados a la gestión bancaria.
 
 ---
 
+## Logistica y Transporte
+
+Movimientos relacionados con transporte de maquinaira.
+
+Ejemplos:
+
+- Góndola
+
+---
+
+## Ingresos de Clientes
+
+Descripción:
+Entradas bancarias asociadas al cobro de trabajos y servicios realizados a clientes.
+
+Clasificación secundaria:
+
+- Empresa
+- Particular
+- No identificado
+
+Objetivo:
+Analizar los ingresos procedentes de la actividad ordinaria de la empresa.
+
+---
 ## Otros
 
 Categoría residual para movimientos pendientes de revisión o clasificación.

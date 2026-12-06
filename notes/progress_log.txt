@@ -1,0 +1,28 @@
+06/12/2026
+
+FASE 0 - INICIO DEL PROYECTO
+
+Objetivo:
+Desarrollar una solución analítica en Power BI para mejorar la visibilidad financiera de una pyme del sector de la obra civil.
+
+Tareas completadas:
+
+[X] Estructura inicial del proyecto creada.
+[X] Inicialización de Git.
+[X] Creación del repositorio GitHub.
+[X] Configuración inicial de .gitignore.
+[X] Estrategia de protección de datos definida.
+[X] Estrategia de anonimización definida.
+[X] Separación de datos públicos y privados definida.
+[X] Estructura documental creada.
+
+Pendiente:
+
+[x] Análisis de identidad visual corporativa.
+[x] Obtención de logotipo corporativo.
+[x] Definición de colores corporativos.
+[x] Revisión final de la Fase 0.
+
+Próxima fase:
+
+FASE 1 - Análisis del negocio y definición de requisitos funcionales.

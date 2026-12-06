@@ -1,4 +1,4 @@
-06/12/2026
+06/12/2026 12:00 am
 
 FASE 0 - INICIO DEL PROYECTO
 
@@ -26,3 +26,32 @@ Pendiente:
 Próxima fase:
 
 FASE 1 - Análisis del negocio y definición de requisitos funcionales.
+
+
+
+
+06/12/2026 14:00 pm
+
+FASE 1 - BUSINESS REQUIREMENTS
+
+Objetivo:
+Definir las necesidades de negocio, preguntas clave y requisitos funcionales del dashboard financiero.
+
+Tareas completadas:
+
+[X] Identificación de usuarios del informe.
+[X] Definición del problema de negocio.
+[X] Definición de objetivos del dashboard.
+[X] Definición de preguntas de negocio.
+[X] Definición de KPIs principales.
+[X] Definición de dimensiones de análisis.
+[X] Definición de estructura de páginas.
+[X] Incorporación de requisitos fiscales y de Seguridad Social.
+
+Documentos generados:
+
+- Business_Requirements.md
+
+Próxima fase:
+
+FASE 2 - Análisis del dataset bancario y diseño del modelo de datos.

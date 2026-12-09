@@ -23,11 +23,6 @@ Pendiente:
 [x] Definición de colores corporativos.
 [x] Revisión final de la Fase 0.
 
-Próxima fase:
-
-FASE 1 - Análisis del negocio y definición de requisitos funcionales.
-
-
 
 
 06/12/2026 14:00 pm
@@ -48,10 +43,257 @@ Tareas completadas:
 [X] Definición de estructura de páginas.
 [X] Incorporación de requisitos fiscales y de Seguridad Social.
 
-Documentos generados:
 
-- Business_Requirements.md
 
-Próxima fase:
+06/12/2026 18.00 pm 
 
-FASE 2 - Análisis del dataset bancario y diseño del modelo de datos.
+FASE 2 - Análisis del dataset bancario y diseño del modelo de datos.[X] Estrategia de anonimización documentada
+[X] Pseudonimización estable de contrapartes
+[X] Sustitución de conceptos bancarios
+[X] Generación de importes sintéticos
+[X] Generación de saldo sintético coherente
+[X] Eliminación de identificadores bancarios
+[X] Dataset público generado
+[X] Dataset público revisado manualmente
+[X] Datos confidenciales protegidos
+
+
+06/12/2026 19:00 pm
+FASE 3 - MODELADO POWER BI
+
+[X] PBIX público
+[X] Dataset público
+[X] Power Query
+[X] Tabla Movimientos
+[X] DimFecha
+[X] DimCategoria
+[X] DimContraparte
+[X] Relaciones
+
+→ AHORA: Medidas DAX fundamentales
+
+[x] Validación DAX
+[x] Inteligencia temporal
+[x] KPIs financieros
+[x] Modelo definitivo
+
+08/12/2026
+
+
+Fase 4 - Desarrollo del informe Power BI
+
+[x] 01_RESUMEN
+[x] 02_FINANCIERO
+[x] 03_COSTES
+[x] 04_CONTRAPARTES
+[x] 05_FISCALIDAD
+[x] 06_TENDENCIAS
+[X] DETALLE_MOVIMIENTOS
+
+
+PENDIENTE ETL - Clasificación de ingresos
+
+Actualmente:
+- Se distinguen ingresos/gastos.
+- Fiscalidad puede excluirse del ingreso medio.
+
+Pendiente:
+- Subvenciones.
+- Préstamos y financiación recibida.
+- Servicios agrícolas.
+- Servicios de obra civil.
+- Indicador EsIngresoOperativo.
+
+Cuando se implemente:
+- Sustituir Ingreso Medio No Fiscal
+  por Ingreso Operativo Medio.
+
+
+
+
+ModeloFiscal
+-EjercicioFiscal
+-TrimestreFiscal
+-PeriodoFiscal
+-FechaPagoFiscal
+
+## FASE 4 — Desarrollo de páginas analíticas del informe ✅
+
+### 4.1 — 01_RESUMEN ✅
+- Página ejecutiva de visión general completada.
+- KPIs principales de ingresos, gastos, resultado de caja y saldo.
+- Filtros temporales y visualizaciones de evolución.
+- Validación de cifras y comportamiento de filtros realizada.
+
+### 4.2 — 02_FINANCIERO ✅
+- Desarrollo del análisis financiero detallado.
+- Incorporación de medidas acumuladas y comparativas temporales.
+- Validación del comportamiento de medidas YTD con Año y Trimestre.
+- Revisión de coherencia entre totales, acumulados y contexto temporal.
+
+### 4.3 — 03_COSTES ✅
+- Desarrollo de página específica para análisis de costes.
+- KPIs contextuales de gasto y movimientos.
+- Ranking y distribución de categorías de gasto.
+- Evolución temporal de las principales categorías.
+- Configuración de interacciones entre categorías, KPIs y gráficos.
+- Página conectada posteriormente con el detalle transaccional mediante drillthrough.
+
+### 4.4 — 04_CONTRAPARTES ✅
+- Desarrollo del análisis de clientes y proveedores/contrapartes.
+- KPIs:
+  - Contraparte destacada.
+  - Volumen de movimientos.
+  - Nº de movimientos.
+  - Ingreso medio no fiscal.
+  - Gasto medio no fiscal.
+- Ranking de contrapartes por volumen.
+- Ranking de contrapartes por frecuencia de movimientos.
+- Uso de `Tipo` para distinguir visualmente ingresos y gastos.
+- Aplicación de un código visual coherente:
+  - Turquesa para ingresos.
+  - Granate para gastos.
+- Evolución mensual del volumen desglosada por tipo.
+- Se descartó el gráfico de dispersión tras comprobar que no aportaba suficiente información a primera vista con el volumen actual de datos.
+
+### 4.5 — 05_FISCALIDAD ✅
+- Desarrollo de página específica para analizar el impacto de los movimientos fiscales sobre tesorería.
+- KPIs:
+  - Pagos fiscales.
+  - Devoluciones fiscales.
+  - Impacto fiscal neto.
+  - Peso fiscal sobre gastos.
+- Comparación mensual entre pagos y devoluciones.
+- Análisis del impacto fiscal neto mensual.
+- Formato semántico:
+  - Granate para salidas fiscales.
+  - Turquesa para devoluciones/entradas.
+- Análisis del peso de los pagos fiscales sobre los gastos mensuales.
+- Incorporación de línea promedio como referencia.
+- Corrección del gráfico temporal mediante línea normal y marcadores.
+- Se identificó que la fecha bancaria del pago fiscal no equivale necesariamente al periodo fiscal liquidado.
+- Se decidió mantener en V1 una perspectiva de tesorería y trasladar la modelización de ejercicio/trimestre fiscal a V2.
+
+---
+
+## FASE 5 — Trazabilidad y detalle transaccional ✅
+
+### 5.1 — Página DETALLE_MOVIMIENTOS ✅
+- Creación de una página dedicada a la trazabilidad de las operaciones.
+- Diseño coherente con el resto del informe.
+- Incorporación de botón `Volver`.
+- KPIs contextuales:
+  - Importe neto.
+  - Nº de movimientos.
+  - Importe medio por movimiento.
+- Creación de tabla transaccional con:
+  - Fecha.
+  - Tipo.
+  - Categoría.
+  - Contraparte.
+  - Concepto anonimizado.
+  - Importe.
+  - Saldo.
+- Eliminación de agregaciones y totales sin significado analítico, especialmente la suma de saldos.
+- Ordenación temporal descendente.
+- Formato monetario uniforme.
+- Formato condicional del importe:
+  - Positivo → turquesa.
+  - Negativo → granate.
+- Ajuste de anchos, encabezados y distribución para utilizar correctamente el espacio disponible.
+
+### 5.2 — Drillthrough desde análisis de costes ✅
+- Configuración de `DimCategoria[Categoria]` como campo de obtención de detalles.
+- Activación de conservación del contexto de filtros.
+- Validación del recorrido:
+  - `03_COSTES`
+  - selección de categoría
+  - `Detalle movimientos`
+- Comprobación de actualización contextual de:
+  - Importe neto.
+  - Nº de movimientos.
+  - Importe medio.
+  - Tabla transaccional.
+- Validación del botón de retorno a la página de origen.
+
+### 5.3 — Alcance del drillthrough V1 ✅
+- Se decidió mantener una única página de detalle.
+- Se descartó duplicar la misma página para categoría, contraparte y fiscalidad con el objetivo de mantener el PBIX limpio y evitar redundancias.
+- La V1 utiliza el drillthrough desde Costes como demostración funcional de navegación hasta el nivel transaccional.
+- Extensiones adicionales del drillthrough quedan registradas para V2.
+
+---
+
+## FASE 6 — Revisión y cierre de la V1 ⏳
+
+### 6.1 — QA funcional ⏳
+- Revisar filtros de Año y Trimestre en todas las páginas.
+- Revisar interacciones entre objetos visuales.
+- Comprobar contextos sin datos y valores `BLANK()`.
+- Validar navegación y botón Volver.
+- Comprobar el drillthrough con varias categorías.
+- Revisar que las medidas principales continúan cuadrando.
+
+### 6.2 — QA visual ⏳
+- Homogeneizar tamaños y estilos de títulos.
+- Revisar alineación y espaciado de tarjetas.
+- Mantener lenguaje visual consistente:
+  - Turquesa → entradas.
+  - Granate → salidas.
+  - Dorado → referencias/promedios.
+- Revisar formatos monetarios y porcentajes.
+- Revisar nombres finales de páginas y visuales.
+- Revisar contraste y legibilidad.
+
+### 6.3 — Preparación para entrega ⏳
+- Ocultar la página `Detalle movimientos` de la navegación principal.
+- Revisar que el PBIX público utilice únicamente datos anonimizados.
+- Comprobar que no exista información bancaria real ni configuración privada.
+- Preparar capturas finales del dashboard.
+- Actualizar documentación del proyecto.
+- Actualizar README y roadmap.
+- Preparar versión final del repositorio para portfolio.
+
+---
+
+# ROADMAP — VERSIÓN 2
+
+## ETL v2
+- Mantener un único pipeline sobre el CSV bancario original.
+- Evolucionar `reglas.json` para separar reglas de gastos e ingresos.
+- Añadir clasificación específica de ingresos:
+  - Servicios agrícolas.
+  - Servicios de obra civil.
+  - Subvenciones.
+  - Préstamos y financiación recibida.
+  - Devoluciones fiscales.
+- Incorporar una clasificación explícita de ingreso operativo.
+- Sustituir métricas provisionales de ingreso no fiscal por métricas de ingreso operativo.
+- Añadir pruebas de regresión para garantizar que la nueva clasificación no modifica incorrectamente los gastos ya validados.
+
+## Fiscalidad v2
+- Diferenciar fecha bancaria y periodo tributario.
+- Incorporar, cuando los datos permitan identificarlo con seguridad:
+  - Modelo fiscal.
+  - Ejercicio fiscal.
+  - Trimestre fiscal liquidado.
+  - Periodo fiscal.
+- Tratar correctamente pagos realizados en enero que correspondan al cuarto trimestre del ejercicio anterior.
+
+## 06_TENDENCIAS
+- Página aplazada deliberadamente hasta disponer del ETL v2.
+- Comparación temporal de actividad con una semántica de ingresos más robusta.
+- Comparativas interanuales.
+- Evolución acumulada.
+- Tendencias operativas.
+- Análisis separado de movimientos ordinarios y extraordinarios.
+
+## Drillthrough v2
+- Explorar navegación contextual desde Contrapartes.
+- Explorar navegación contextual desde Fiscalidad.
+- Mejorar la reutilización de la página de detalle para distintos contextos.
+
+## Experiencia de usuario
+- Tooltips personalizados para los principales KPIs y gráficos.
+- Revisión de navegación global.
+- Mejoras adicionales de accesibilidad y experiencia de exploración.

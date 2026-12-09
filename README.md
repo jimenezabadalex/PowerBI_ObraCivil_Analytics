@@ -10,7 +10,7 @@ La solución combina un proceso **ETL desarrollado en Python/pandas**, técnicas
 
 ## 📊 Vista general
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![Vista general — 01 Resumen financiero](docs/images/01_resumen.png)
 
 La primera página proporciona una visión ejecutiva de la tesorería mediante indicadores de ingresos, gastos, resultado de caja, saldo, ratios financieros y evolución temporal.
 
@@ -268,7 +268,7 @@ Las métricas se evalúan dentro del contexto definido por los filtros y las sel
 
 ## 01 · Resumen financiero
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![01 · Resumen financiero](docs/images/01_resumen.png)
 
 Ofrece una visión ejecutiva de la tesorería.
 
@@ -291,7 +291,7 @@ Su objetivo es responder rápidamente:
 
 ## 02 · Análisis financiero
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![02 · Análisis financiero](docs/images/02_financiero.png)
 
 Profundiza en la evolución financiera por periodo.
 
@@ -313,7 +313,7 @@ Su objetivo es responder:
 
 ## 03 · Análisis de costes
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![03 · Análisis de costes](docs/images/03_costes.png)
 
 Analiza la composición y evolución del gasto.
 
@@ -335,7 +335,7 @@ Pregunta principal:
 
 ## 04 · Análisis de contrapartes
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![04 · Análisis de contrapartes](docs/images/04_contrapartes.png)
 
 Analiza con quién se producen las principales entradas y salidas.
 
@@ -365,7 +365,7 @@ Pregunta principal:
 
 ## 05 · Análisis fiscal
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![05 · Análisis fiscal](docs/images/05_fiscalidad.png)
 
 Analiza los movimientos fiscales desde una perspectiva de tesorería.
 
@@ -394,7 +394,7 @@ Por este motivo, la primera versión del informe analiza **impacto fiscal sobre 
 
 ## 06 · Detalle de movimientos
 
-*Se ha eliminado un vínculo potencialmente inseguro*
+![06 · Detalle de movimientos](docs/images/06_detalle_movimientos.png)
 
 Página transaccional utilizada para aportar trazabilidad.
 

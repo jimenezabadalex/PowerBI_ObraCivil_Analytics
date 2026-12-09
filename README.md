@@ -1,6 +1,6 @@
 # Financial Analytics | Power BI + Python
 
-> Proyecto personal de portfolio orientado a **Data Analytics y Business Intelligence**, desarrollado a partir de un caso de uso financiero en una pequeña empresa del sector de obra civil, excavaciones y movimiento de tierras.
+Proyecto personal de portfolio orientado a **Data Analytics y Business Intelligence**, desarrollado a partir de un caso de uso financiero en una pequeña empresa del sector de obra civil, excavaciones y movimiento de tierras.
 
 El objetivo del proyecto es transformar movimientos bancarios sin una estructura analítica suficiente en información financiera comprensible, trazable y útil para el seguimiento de la tesorería.
 
@@ -10,8 +10,7 @@ La solución combina un proceso **ETL desarrollado en Python/pandas**, técnicas
 
 ## 📊 Vista general
 
-
-`*Se ha eliminado un vínculo potencialmente inseguro*`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 La primera página proporciona una visión ejecutiva de la tesorería mediante indicadores de ingresos, gastos, resultado de caja, saldo, ratios financieros y evolución temporal.
 
@@ -35,7 +34,7 @@ La información bancaria permite conocer las operaciones realizadas, pero por s�
 
 El proyecto aborda este problema mediante un flujo de transformación, clasificación y análisis que convierte los movimientos bancarios en un modelo preparado para exploración financiera.
 
-> **Alcance:** esta solución analiza tesorería y movimientos bancarios. No pretende sustituir un sistema contable, un ERP ni determinar por sí misma la situación contable o fiscal oficial de una empresa.
+**Alcance:** esta solución analiza tesorería y movimientos bancarios. No pretende sustituir un sistema contable, un ERP ni determinar por sí misma la situación contable o fiscal oficial de una empresa.
 
 ---
 
@@ -78,15 +77,7 @@ Sobre este modelo se han desarrollado:
 
 # 🏗️ Arquitectura
 
-> **ELEMENTO RECOMENDADO:** añadir aquí un diagrama sencillo de arquitectura.
-
-Puede crearse posteriormente como imagen:
-
-```text
-docs/images/architecture.png
-```
-
-El diagrama debería representar:
+El flujo general de la solución es:
 
 ```text
 CSV bancario original
@@ -108,7 +99,11 @@ Power BI
 Modelo + DAX + Dashboard
 ```
 
-No es imprescindible para la primera publicación. Si el tiempo es limitado, puede mantenerse esta representación textual y añadir el diagrama posteriormente.
+En una futura iteración puede incorporarse un diagrama visual de esta arquitectura en:
+
+```text
+docs/images/architecture.png
+```
 
 ---
 
@@ -169,7 +164,7 @@ Para construir una versión adecuada para portfolio se aplica una estrategia de 
 - seudonimización estable de contrapartes;
 - sustitución de conceptos sensibles;
 - utilización de importes preparados para la versión pública;
-- recalculo de saldos de la versión pública;
+- recálculo de saldos de la versión pública;
 - eliminación de identificadores bancarios innecesarios;
 - exclusión de reglas privadas;
 - separación entre archivos públicos y configuración privada.
@@ -235,9 +230,7 @@ Permite analizar y filtrar los movimientos según su categoría financiera.
 
 Permite agrupar y analizar las operaciones según la contraparte anonimizada.
 
-> **CAPTURA OPCIONAL:** añadir aquí una captura limpia de la vista Modelo de Power BI.
-
-Ruta recomendada:
+Si se incorpora posteriormente una captura de la vista Modelo de Power BI, la ruta prevista es:
 
 ```text
 docs/images/data_model.png
@@ -275,7 +268,7 @@ Las métricas se evalúan dentro del contexto definido por los filtros y las sel
 
 ## 01 · Resumen financiero
 
-> **CAPTURA:** `docs/images/01_resumen.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Ofrece una visión ejecutiva de la tesorería.
 
@@ -298,7 +291,7 @@ Su objetivo es responder rápidamente:
 
 ## 02 · Análisis financiero
 
-> **CAPTURA:** `docs/images/02_financiero.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Profundiza en la evolución financiera por periodo.
 
@@ -320,7 +313,7 @@ Su objetivo es responder:
 
 ## 03 · Análisis de costes
 
-> **CAPTURA:** `docs/images/03_costes.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Analiza la composición y evolución del gasto.
 
@@ -342,7 +335,7 @@ Pregunta principal:
 
 ## 04 · Análisis de contrapartes
 
-> **CAPTURA:** `docs/images/04_contrapartes.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Analiza con quién se producen las principales entradas y salidas.
 
@@ -372,7 +365,7 @@ Pregunta principal:
 
 ## 05 · Análisis fiscal
 
-> **CAPTURA:** `docs/images/05_fiscalidad.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Analiza los movimientos fiscales desde una perspectiva de tesorería.
 
@@ -399,9 +392,9 @@ Por este motivo, la primera versión del informe analiza **impacto fiscal sobre 
 
 ---
 
-## Detalle de movimientos
+## 06 · Detalle de movimientos
 
-> **CAPTURA OPCIONAL:** `docs/images/06_detalle_movimientos.png`
+*Se ha eliminado un vínculo potencialmente inseguro*
 
 Página transaccional utilizada para aportar trazabilidad.
 
@@ -557,8 +550,6 @@ Antes de construir tendencias operativas o comparaciones más avanzadas se consi
 
 # 📁 Estructura del repositorio
 
-> **IMPORTANTE:** ajustar esta sección a los nombres finales reales de tus carpetas antes de publicar.
-
 Una estructura representativa del proyecto es:
 
 ```text
@@ -571,6 +562,12 @@ PowerBI_ObraCivil_Analytics/
 ├── docs/
 │   ├── Data_Privacy_and_Anonymization.md
 │   └── images/
+│       ├── 01_resumen.png
+│       ├── 02_financiero.png
+│       ├── 03_costes.png
+│       ├── 04_contrapartes.png
+│       ├── 05_fiscalidad.png
+│       └── 06_detalle_movimientos.png
 │
 ├── notes/
 │   └── progress_log.txt
@@ -581,8 +578,7 @@ PowerBI_ObraCivil_Analytics/
 ├── scripts/
 │   └── ...
 │
-├── README.md
-└── README_ES.md
+└── README.md
 ```
 
 Los datos originales, configuraciones privadas y reglas sensibles no deben formar parte del repositorio público.

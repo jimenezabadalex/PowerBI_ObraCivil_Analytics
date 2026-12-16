@@ -1,0 +1,11 @@
+# Tema visual alineado con docs/Branding_Analysis.md (sin secretos)
+
+[theme]
+primaryColor = "#61993B"
+backgroundColor = "#F9F8F5"
+secondaryBackgroundColor = "#F5F3ED"
+textColor = "#3A2E26"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

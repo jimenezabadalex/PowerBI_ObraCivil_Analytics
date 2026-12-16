@@ -46,6 +46,7 @@ data/processed/*
 
 .env
 .env.*
+!.env.example
 credentials.json
 secrets.json
 config.local.json
@@ -150,3 +151,25 @@ notes/private/
 # =====================================================
 
 config/categorias.json
+
+# =====================================================
+# SALIDAS LOCALES DE CONCEPTOS Y ETL (NO PUBLICAR)
+# =====================================================
+
+output/*.csv
+
+# =====================================================
+# V2 - STREAMLIT, BASES DE DATOS Y PRUEBAS
+# =====================================================
+
+.streamlit/secrets.toml
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/

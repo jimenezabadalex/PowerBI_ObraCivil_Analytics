@@ -1,53 +1,63 @@
 # Registro de desarrollo V2
 
 ## Fase actual
-Fase 1 - Modelo ORM MySQL, Migraciones Alembic y Pruebas de Integridad (completada y validada)
+Fase 2 - ETL Incremental y Motor de Clasificación (completada y validada)
 
 ## Rama activa
-`v2` (renombrada desde `v2/fase-0-preparacion`)
+`v2`
 
 ## Estado
-Cerrada; preparada para iniciar Fase 2 (pendiente de prueba real contra MySQL80 cuando el servicio y `.env` estén activos)
+Cerrada; preparada para iniciar Fase 3
 
 ## Tareas completadas
 
 ### Fase 0 — Preparación (commit `933b1c9`)
-- Análisis arquitectónico de la V1 y detección de componentes reutilizables, dependencias y riesgos.
-- Creación de la rama V2 (posteriormente renombrada a `v2`) sin modificar `main` ni el código V1 (`scripts/`).
-- Refuerzo de `.gitignore` y retirada de `output/conceptos_pendientes.csv` y `output/conceptos_unicos.csv` del índice de Git (conservados en disco).
-- Entorno virtual `.venv` (`Python 3.11.9`) e instalación del stack aprobado y paquete editable `obra-civil-analytics`.
-- Andamiaje modular V2, diseño documentado en `docs/v2/arquitectura.md` y `docs/v2/modelo_datos.md`, dataset sintético y 11 pruebas unitarias base.
+- Análisis arquitectónico de la V1, creación de rama V2 (renombrada a `v2`), refuerzo de `.gitignore`, retirada de `output/*.csv` del índice Git, entorno `.venv` (`Python 3.11.9`), andamiaje modular, diseño V2 (`docs/v2/`) y 11 pruebas unitarias base.
 
-### Fase 1 — Modelo de datos ORM, migraciones y seed
-- Implementación de las enumeraciones de dominio (`src/obra_civil/db/models/enums.py`) y tipos portables con `DECIMAL(14,2)` / `DECIMAL(6,4)` / `DECIMAL(5,2)` y `BIGINT UNSIGNED` (`src/obra_civil/db/models/common.py`).
-- Implementación de las 15 tablas ORM SQLAlchemy 2.0 en `src/obra_civil/db/models/`:
-  - Tesorería: `cuentas_bancarias`, `lotes_importacion`, `categorias`, `reglas_clasificacion`, `contrapartes`, `movimientos_bancarios`.
-  - Facturación y conciliación: `facturas_emitidas`, `conciliaciones_facturas`.
-  - Financiación y subvenciones: `prestamos`, `prestamo_cuotas`, `subvenciones`, `subvencion_cobros`.
-  - Estimaciones fiscales y auditoría: `estimaciones_fiscales`, `estimacion_fiscal_movimientos`, `auditoria_eventos`.
-- Registro de modelos en `migrations/env.py` y creación de la migración inicial reversible `migrations/versions/0001_esquema_inicial_v2.py` (`upgrade` y `downgrade`).
-- Implementación del seed idempotente de 19 categorías base (`src/obra_civil/db/seeds.py`) diferenciando ingresos operativos de subvenciones y financiación recibida.
-- Creación de `tests/unit/test_models_schema.py` y `tests/integration/test_mysql_migrations.py`.
+### Fase 1 — Modelo ORM MySQL, Migraciones Alembic y Seed (commit `6b58d1b`)
+- Enumeraciones de dominio y 15 modelos ORM SQLAlchemy 2.0 (`DECIMAL(14,2)`, `InnoDB`, `utf8mb4_unicode_ci`, `FK`, `UNIQUE`, `CHECK`).
+- Migración inicial reversible `migrations/versions/0001_esquema_inicial_v2.py` y seed idempotente de 19 categorías (`src/obra_civil/db/seeds.py`).
+- Verificación DDL MySQL 8.0 offline y pruebas de integridad en memoria.
+
+### Fase 2 — ETL Incremental y Motor de Clasificación
+- Núcleo ETL puro (`src/obra_civil/etl/`):
+  - `normalization.py`: normalización textual NFD, parseo seguro de moneda española/internacional/numérica a `Decimal(14,2)` sin corrupción de decimales, parseo determinista de fechas y extracción configurable de contraparte.
+  - `readers.py`: lectores CSV y Excel desde ruta o memoria (`BytesIO`) con autodetección de separador/codificación, validación de columnas obligatorias y reporte de errores por fila.
+  - `deduplication.py`: huellas SHA-256 deterministas con índice de ocurrencia y diferenciación entre movimiento ya existente en BD y posible duplicado a revisar.
+  - `discontinuities.py`: detección de saltos de saldo (internos e históricos) y huecos temporales soportando extractos ascendentes y descendentes.
+  - `validation.py`: `MetricasLote` estructurado y comprobación de invariantes incluyendo movimientos `NEUTRO`.
+- Motor de clasificación puro (`src/obra_civil/classification/engine.py`):
+  - Evaluación priorizada por `prioridad`, `activa`, `direccion_movimiento` y `tipo_coincidencia` (`CONTIENE`, `EMPIEZA_POR`, `EXACTA`, `REGEX`).
+  - Detección de ambigüedad (`AMBIGUO`) cuando empatan categorías distintas en la mejor prioridad; eliminación del fallback ciego de ingresos positivos (`SIN_CLASIFICAR`).
+- Servicios transaccionales (`src/obra_civil/services/`):
+  - `import_service.py`: `previsualizar_importacion` (solo lectura) y `confirmar_importacion` (transacción atómica con lote, movimientos y auditoría).
+  - `classification_service.py`: `reclasificar_automaticos` (protegiendo siempre `revisado_manual = True`) y `aplicar_revision_manual` con auditoría de estado anterior/posterior.
+- Pruebas unitarias e integrales con datos sintéticos (`tests/unit/test_etl_*.py`, `test_classification_engine.py`, `test_import_and_classification_services.py`).
 
 ## Tareas pendientes
-- Revisión y autorización del commit de Fase 1 en la rama `v2`.
-- Cuando se arranque `MySQL80`, se cree la BD vacía `obra_civil_dev` y se configure `.env`, ejecutar `alembic upgrade head` y la prueba de integración `RUN_MYSQL_INTEGRATION_TESTS=1`.
-- Presentación y aprobación del plan de **Fase 2** (ETL incremental CSV/Excel con `Decimal`, huella de deduplicación, detección de discontinuidades y motor de clasificación con prioridad/ambigüedad).
+- Validación y autorización del commit de Fase 2 en la rama `v2`.
+- Cuando se arranque `MySQL80` y se configure `.env` sobre `obra_civil_dev` vacío, validar `alembic upgrade head` y la integración MySQL.
+- Planificación y aprobación de la **Fase 3** (interfaz Streamlit multipágina: importación con vista previa/confirmación, cola de revisión manual y gestión de categorías/reglas).
 
 ## Decisiones técnicas
-- Rama única `v2` para todo el desarrollo V2, manteniendo `main` congelada en V1.
-- Uso explícito de `DECIMAL(14,2)`, `InnoDB` y `utf8mb4_unicode_ci` en las 15 tablas, con restricciones `CHECK` a nivel de BD (desglose de cuota de préstamo, importes positivos en conciliación/cobros y `es_estimacion = 1` en estimaciones fiscales).
-- Variantes SQLAlchemy para claves autoincrementales (`BIGINT UNSIGNED` en MySQL 8.0, `INTEGER` en SQLite en memoria) para permitir pruebas unitarias rápidas sin perder fidelidad DDL en MySQL.
+- Parseo monetario estricto a `Decimal(14,2)` respetando tipos numéricos nativos y formatos españoles/anglosajones.
+- Deduplicación idempotente por `hash_deduplicacion` SHA-256 con contador de ocurrencia en el mismo lote para no perder operaciones idénticas legítimas y alertar como posible duplicado.
+- Separación total entre vista previa sin escritura (`previsualizar_importacion`) y confirmación transaccional (`confirmar_importacion`).
+- Protección estricta de `revisado_manual = True` en toda reclasificación automática.
 
 ## Pruebas realizadas
-- `.venv\Scripts\python.exe -m pytest`: **21 passed, 1 skipped, 0 warnings** (`1.20s`):
-  - `tests/unit/test_config.py`: 11 pruebas en verde.
-  - `tests/unit/test_models_schema.py`: 10 pruebas en verde (15 tablas registradas, cero `Float` y todas las columnas monetarias en `DECIMAL(14,2)`, `InnoDB`/`utf8mb4`, `UNIQUE` de `hash_deduplicacion`, `CHECK` de desglose de cuota de préstamo, conciliaciones/subvenciones, `CHECK` de `es_estimacion = 1`, idempotencia del seed de 19 categorías, generación DDL MySQL offline `upgrade`/`downgrade` sin doble prefijo `ck_` y ejecución real `upgrade`/`downgrade` en SQLite temporal).
-  - `tests/integration/test_mysql_migrations.py`: 1 prueba omitida por defecto (`SKIPPED`, requiere `RUN_MYSQL_INTEGRATION_TESTS=1`).
-- **No ejecutada todavía:** `alembic upgrade head` y `SELECT 1` contra el servidor real `MySQL80` (servicio actualmente `Stopped` y sin `.env` local).
+- `.venv\Scripts\python.exe -m pytest`: **61 passed, 1 skipped, 0 warnings** (`2.47s`).
+  - `test_config.py`: 11 passed.
+  - `test_models_schema.py`: 10 passed.
+  - `test_etl_normalization.py`: 25 passed.
+  - `test_etl_readers_and_dedup.py`: 6 passed.
+  - `test_classification_engine.py`: 6 passed.
+  - `test_import_and_classification_services.py`: 2 passed (flujo completo preview → confirm → reimportación idempotente → carga incremental con discontinuidad + protección de revisión manual frente a reclasificación).
+  - `test_mysql_migrations.py`: 1 skipped (requiere `RUN_MYSQL_INTEGRATION_TESTS=1`).
+- **No ejecutada todavía:** prueba en vivo contra `MySQL80` (servicio `Stopped` y sin `.env` local).
 
 ## Incidencias
-- Corregidos en el ciclo de pruebas: uso explícito de `DECIMAL` frente al alias `NUMERIC` en DDL MySQL, eliminación de doble prefijo `ck_` en `CheckConstraint` de la migración y `path_separator = os` en `alembic.ini` para eliminar advertencias de deprecación.
+- Ninguna en la Fase 2.
 
 ## Último commit
-- `feat(v2): implementar modelos ORM MySQL, migracion inicial Alembic y seed de categorias` (rama `v2`).
+- `feat(v2): implementar ETL incremental con Decimal, deduplicacion y motor de clasificacion` (rama `v2`).

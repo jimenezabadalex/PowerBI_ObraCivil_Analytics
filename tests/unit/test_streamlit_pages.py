@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ast
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -12,6 +14,8 @@ from streamlit.testing.v1 import AppTest
 
 from obra_civil.db import models  # noqa: F401
 from obra_civil.db.base import Base
+from obra_civil.db.models import LineaNegocio, TipoContraparte
+from obra_civil.services.billing_service import crear_contraparte, crear_factura_emitida
 from obra_civil.services.catalog_service import (
     crear_cuenta_bancaria,
     inicializar_categorias_base,
@@ -29,7 +33,7 @@ CSV_SINTETICO = PROJECT_ROOT / "data" / "synthetic" / "movimientos_sinteticos_de
 def test_arquitectura_paginas_streamlit_no_importan_sql_directo() -> None:
     """Verifica separación estricta: `app/Home.py` y `app/pages/*` no importan SQLAlchemy."""
     archivos_ui = [APP_DIR / "Home.py", *sorted((APP_DIR / "pages").glob("*.py"))]
-    assert len(archivos_ui) == 4
+    assert len(archivos_ui) == 5
 
     for archivo in archivos_ui:
         arbol = ast.parse(archivo.read_text(encoding="utf-8"))
@@ -61,6 +65,7 @@ def test_home_muestra_aviso_controlado_sin_conexion_bd(monkeypatch: pytest.Monke
         APP_DIR / "pages" / "1_Importacion_Bancaria.py",
         APP_DIR / "pages" / "2_Revision_Clasificacion.py",
         APP_DIR / "pages" / "3_Categorias_y_Reglas.py",
+        APP_DIR / "pages" / "4_Clientes_y_Facturacion.py",
     ],
 )
 def test_paginas_streamlit_renderizan_sin_errores_con_datos_sinteticos(
@@ -84,6 +89,20 @@ def test_paginas_streamlit_renderizan_sin_errores_con_datos_sinteticos(
         )
         vista = previsualizar_importacion(session, cuenta_id=cuenta.id, fuente=CSV_SINTETICO)
         confirmar_importacion(session, vista)
+        cliente = crear_contraparte(
+            session,
+            nombre="CLIENTE_FICTICIO_UI",
+            tipo_contraparte=TipoContraparte.CLIENTE,
+        )
+        crear_factura_emitida(
+            session,
+            numero_factura="F-UI-0001",
+            contraparte_id=cliente.id,
+            fecha_emision=date(2026, 1, 2),
+            linea_negocio=LineaNegocio.OBRA_CIVIL,
+            base_imponible=Decimal("1000.00"),
+            iva_porcentaje=Decimal("21.00"),
+        )
     engine.dispose()
 
     monkeypatch.setenv("APP_ENV", "test")

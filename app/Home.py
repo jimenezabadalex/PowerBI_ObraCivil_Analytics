@@ -95,6 +95,7 @@ def main() -> None:
         - **1 · Importación Bancaria:** carga incremental CSV/Excel con vista previa, control de duplicados y discontinuidades antes de confirmar.
         - **2 · Revisión y Clasificación:** bandeja de movimientos `Sin clasificar` y `Ambiguo` con asignación manual protegida y reclasificación automática segura.
         - **3 · Categorías y Reglas:** gestión del catálogo maestro, reglas priorizadas y probador interactivo de conceptos.
+        - **4 · Clientes y Facturación:** maestro de contrapartes, facturación emitida (devengo) y conciliación bancaria (caja).
         """
     )
 

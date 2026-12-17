@@ -398,7 +398,7 @@ def upgrade() -> None:
         sa.CheckConstraint("intereses >= 0", name="intereses_no_negativos"),
         sa.CheckConstraint("comisiones >= 0", name="comisiones_no_negativas"),
         sa.CheckConstraint(
-            "cuota_total = capital_amortizado + intereses + comisiones",
+            "ROUND(cuota_total, 2) = ROUND(capital_amortizado + intereses + comisiones, 2)",
             name="cuota_igual_desglose",
         ),
         **MYSQL_KWARGS,

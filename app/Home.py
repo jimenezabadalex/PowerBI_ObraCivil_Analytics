@@ -96,6 +96,8 @@ def main() -> None:
         - **2 · Revisión y Clasificación:** bandeja de movimientos `Sin clasificar` y `Ambiguo` con asignación manual protegida y reclasificación automática segura.
         - **3 · Categorías y Reglas:** gestión del catálogo maestro, reglas priorizadas y probador interactivo de conceptos.
         - **4 · Clientes y Facturación:** maestro de contrapartes, facturación emitida (devengo) y conciliación bancaria (caja).
+        - **5 · Préstamos y Subvenciones:** amortización de capital vs. intereses de préstamos y subvenciones concedidas vs. cobradas.
+        - **6 · Estimaciones Fiscales:** estimaciones orientativas documentadas y asociación de pagos/devoluciones bancarias por periodo tributario.
         """
     )
 

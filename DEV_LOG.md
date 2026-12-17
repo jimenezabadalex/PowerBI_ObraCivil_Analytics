@@ -1,13 +1,13 @@
 # Registro de desarrollo V2
 
 ## Fase actual
-Fase 4 - Contrapartes/Clientes, Facturación Emitida y Conciliación Bancaria (completada y validada)
+Fase 5 - Control de Préstamos, Subvenciones y Estimaciones Fiscales (completada y validada)
 
 ## Rama activa
 `v2` (sin `git push` todavía; `main` intacta en V1)
 
 ## Estado
-Cerrada; preparada para iniciar Fase 5
+Cerrada; preparada para iniciar Fase 6 (última fase)
 
 ## Tareas completadas
 
@@ -23,37 +23,39 @@ Cerrada; preparada para iniciar Fase 5
 ### Fase 3 — Interfaz Streamlit Multipágina y Gestión de Catálogo (commit `d2f6f7e`)
 - `catalog_service.py`, componentes UI (`db_context.py`, `ui_helpers.py`) y 4 vistas Streamlit desacopladas (`Home.py` y páginas 1–3).
 
-### Fase 4 — Contrapartes/Clientes, Facturación Emitida y Conciliación Bancaria
-- Dominio puro de facturación (`src/obra_civil/domain/facturacion.py`): cálculo exacto en `Decimal(14,2)` de base, IVA, retención y total sin asumir tipos impositivos fijos, y determinación de estado (`EMITIDA`, `PARCIALMENTE_COBRADA`, `COBRADA`, `ANULADA`).
-- Servicio transaccional auditado (`src/obra_civil/services/billing_service.py`):
-  - CRUD de `Contraparte` con normalización de NIF/CIF y unificación de siglas societarias (`S.L.`/`SL`, `S.A.`/`SA`, `S.L.U.`/`SLU`, `C.B.`/`CB`, `S.C.`/`SC`).
-  - Alta y anulación controlada de `FacturaEmitida` (solo clientes/mixto; bloquea anulación si hay conciliaciones activas).
-  - Conciliación bancaria N:M (`conciliar_factura_con_movimiento` y `eliminar_conciliacion`) con control de saldos disponibles, bloqueo de sobreconciliación y rechazo de movimientos de gasto.
-  - Resumen global diferenciando explícitamente **Total facturado (devengo)** vs. **Cobrado conciliado (caja)** vs. **Pendiente de cobro**.
-- Interfaz Streamlit (`app/pages/4_Clientes_y_Facturacion.py`) y actualización de `app/Home.py`, verificada sin SQL directo mediante prueba AST y `AppTest`.
-- Pruebas unitarias en `tests/unit/test_billing_domain.py`, `tests/unit/test_billing_service.py` y ampliación de `tests/unit/test_streamlit_pages.py`.
+### Fase 4 — Contrapartes/Clientes, Facturación Emitida y Conciliación Bancaria (commit `014e460`)
+- Dominio puro `facturacion.py`, servicio transaccional `billing_service.py`, página `4_Clientes_y_Facturacion.py` y pruebas unitarias/`AppTest`.
+
+### Fase 5 — Control de Préstamos, Subvenciones y Estimaciones Fiscales
+- Dominio puro (`src/obra_civil/domain/financiacion.py`): validación de desglose de cuota (`cuota_total == capital_amortizado + intereses + comisiones`), generador de cuadro francés en `Decimal` con cuadre exacto a `0.00` en última cuota y cálculo de estado de subvenciones (concedida vs. cobrada).
+- Servicio de préstamos y subvenciones (`src/obra_civil/services/financing_service.py`):
+  - Alta de préstamos (con generación opcional de cuadro francés), registro manual de cuotas, conciliación exclusiva con movimientos de `GASTO`, desconciliación y transición automática a `AMORTIZADO`.
+  - Alta de subvenciones, cobros efectivos exclusivos con movimientos de `INGRESO` (sin superar concedido ni movimiento), reversión y resumen concedido vs. cobrado.
+- Servicio de estimaciones fiscales (`src/obra_civil/services/tax_service.py`):
+  - Registro obligatorio con `es_estimacion = True` y `supuestos_calculo` documentados, vinculación de pagos/devoluciones bancarias por ejercicio/trimestre/modelo y cálculo de desviación estimado vs. caja.
+- Interfaz Streamlit (`app/pages/5_Prestamos_y_Subvenciones.py` y `app/pages/6_Estimaciones_Fiscales.py` con banner permanente de carácter orientativo) y actualización de `app/Home.py`.
+- Pruebas en `tests/unit/test_financing_domain.py`, `tests/unit/test_financing_and_tax_services.py` y ampliación de `tests/unit/test_streamlit_pages.py` a las 7 vistas UI.
 
 ## Tareas pendientes
-- Validación y autorización del commit de Fase 4 en la rama `v2`.
-- Planificación y aprobación de la **Fase 5** (control de préstamos separando capital e intereses, control de subvenciones concedidas vs. cobradas y estimaciones fiscales orientativas).
+- Validación y autorización del commit de Fase 5 en la rama `v2`.
+- Planificación y aprobación de la **Fase 6** (vistas SQL estables `vw_bi_*` en MySQL mediante migración Alembic `0002`, exportador analítico controlado y contrato de integración Power BI V2).
 - Validación en vivo contra `MySQL80` (`alembic upgrade head` + `RUN_MYSQL_INTEGRATION_TESTS=1`) cuando el servicio esté iniciado y `.env` configurado.
 
 ## Decisiones técnicas
-- Normalización de siglas societarias españolas (`S.L.` → `SL`) en contrapartes para evitar duplicados de la misma razón social por diferencias de puntuación.
-- Nunca asumir tipos de IVA o retención por defecto: se solicitan explícitamente en cada factura (por defecto `0.00 %`).
-- Al conciliar un cobro que carezca de `contraparte_id`, se vincula automáticamente la contraparte de la factura sin sobrescribir asignaciones previas.
+- Ajuste de `CHECK` de `prestamo_cuotas` a `ROUND(cuota_total, 2) = ROUND(capital_amortizado + intereses + comisiones, 2)` en modelo y migración `0001` para evitar falsos negativos por aritmética float interna de SQLite en pruebas (manteniendo igualdad exacta en `Decimal` en Python y MySQL).
+- En estimaciones fiscales se exige siempre documentación explícita de `supuestos_calculo` y se mantiene `es_estimacion = True` de forma inmutable.
 
 ## Pruebas realizadas
-- `.venv\Scripts\python.exe -m pytest`: **78 passed, 1 skipped, 0 warnings** (`4.15s`):
-  - `test_billing_domain.py`: 4 passed.
-  - `test_billing_service.py`: 2 passed (CRUD contrapartes/duplicados, facturación, cobros parciales, cobro agrupado entre dos facturas, bloqueo de gastos/anulación y reversión).
-  - `test_streamlit_pages.py`: 7 passed (verificación AST de 5 vistas UI + `AppTest` sobre `Home.py` y páginas 1–4).
-  - Regresión completa Fases 0–3 en verde.
+- `.venv\Scripts\python.exe -m pytest`: **89 passed, 1 skipped, 0 warnings** (`5.14s`):
+  - `test_financing_domain.py`: 6 passed (desglose de cuota, `sumar_meses`, cuadro francés 0 % / 4,5 % / 6,25 % cuadrando exactamente a `0.00` y estados de subvención).
+  - `test_financing_and_tax_services.py`: 3 passed (préstamos + conciliación con `GASTO` + rechazo con `INGRESO`, subvenciones concedidas vs. cobro parcial con `INGRESO` + rechazo con `GASTO`, estimaciones fiscales con supuestos obligatorios y enlace a pago `SIM-0007`).
+  - `test_streamlit_pages.py`: 9 passed (verificación AST de cero SQL directo en las 7 vistas UI + `AppTest` sobre `Home.py` y páginas 1–6).
+  - Regresión completa Fases 0–4 en verde.
   - `test_mysql_migrations.py`: 1 skipped (requiere `RUN_MYSQL_INTEGRATION_TESTS=1`).
 - **No ejecutadas todavía:** conexión y migración real contra `MySQL80` (servicio `Stopped` y sin `.env`).
 
 ## Incidencias
-- Detectado y resuelto durante las pruebas: duplicados potenciales de contrapartes por puntuación en siglas societarias (`S.L.` vs `SL`).
+- Resuelta incompatibilidad de coma flotante interna de SQLite (`985.07 + 36.73 = 1021.8000000000001`) en el `CHECK` de `prestamo_cuotas` usando `ROUND(..., 2)`.
 
 ## Último commit
-- `feat(v2): implementar gestion de clientes, facturacion emitida y conciliacion bancaria` (rama `v2`).
+- `feat(v2): implementar control de prestamos, subvenciones y estimaciones fiscales` (rama `v2`).

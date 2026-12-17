@@ -92,9 +92,10 @@ class PrestamoCuota(TimestampMixin, Base):
         CheckConstraint("capital_amortizado >= 0", name="capital_amortizado_no_negativo"),
         CheckConstraint("intereses >= 0", name="intereses_no_negativos"),
         CheckConstraint("comisiones >= 0", name="comisiones_no_negativas"),
-        # Garantiza la identidad financiera: cuota = capital + intereses + comisiones.
+        # Garantiza la identidad financiera: cuota = capital + intereses + comisiones
+        # (ROUND(..., 2) evita falsos negativos por aritmética float interna de SQLite en pruebas).
         CheckConstraint(
-            "cuota_total = capital_amortizado + intereses + comisiones",
+            "ROUND(cuota_total, 2) = ROUND(capital_amortizado + intereses + comisiones, 2)",
             name="cuota_igual_desglose",
         ),
         MYSQL_TABLE_ARGS,

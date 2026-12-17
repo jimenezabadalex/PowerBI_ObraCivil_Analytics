@@ -14,16 +14,18 @@ from streamlit.testing.v1 import AppTest
 
 from obra_civil.db import models  # noqa: F401
 from obra_civil.db.base import Base
-from obra_civil.db.models import LineaNegocio, TipoContraparte
+from obra_civil.db.models import LineaNegocio, PeriodoFiscal, TipoContraparte
 from obra_civil.services.billing_service import crear_contraparte, crear_factura_emitida
 from obra_civil.services.catalog_service import (
     crear_cuenta_bancaria,
     inicializar_categorias_base,
 )
+from obra_civil.services.financing_service import crear_prestamo, crear_subvencion
 from obra_civil.services.import_service import (
     confirmar_importacion,
     previsualizar_importacion,
 )
+from obra_civil.services.tax_service import crear_estimacion_fiscal
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 APP_DIR = PROJECT_ROOT / "app"
@@ -33,7 +35,7 @@ CSV_SINTETICO = PROJECT_ROOT / "data" / "synthetic" / "movimientos_sinteticos_de
 def test_arquitectura_paginas_streamlit_no_importan_sql_directo() -> None:
     """Verifica separación estricta: `app/Home.py` y `app/pages/*` no importan SQLAlchemy."""
     archivos_ui = [APP_DIR / "Home.py", *sorted((APP_DIR / "pages").glob("*.py"))]
-    assert len(archivos_ui) == 5
+    assert len(archivos_ui) == 7
 
     for archivo in archivos_ui:
         arbol = ast.parse(archivo.read_text(encoding="utf-8"))
@@ -66,6 +68,8 @@ def test_home_muestra_aviso_controlado_sin_conexion_bd(monkeypatch: pytest.Monke
         APP_DIR / "pages" / "2_Revision_Clasificacion.py",
         APP_DIR / "pages" / "3_Categorias_y_Reglas.py",
         APP_DIR / "pages" / "4_Clientes_y_Facturacion.py",
+        APP_DIR / "pages" / "5_Prestamos_y_Subvenciones.py",
+        APP_DIR / "pages" / "6_Estimaciones_Fiscales.py",
     ],
 )
 def test_paginas_streamlit_renderizan_sin_errores_con_datos_sinteticos(
@@ -94,6 +98,16 @@ def test_paginas_streamlit_renderizan_sin_errores_con_datos_sinteticos(
             nombre="CLIENTE_FICTICIO_UI",
             tipo_contraparte=TipoContraparte.CLIENTE,
         )
+        financiera = crear_contraparte(
+            session,
+            nombre="FINANCIERA_DEMO_UI",
+            tipo_contraparte=TipoContraparte.ENTIDAD_FINANCIERA,
+        )
+        organismo = crear_contraparte(
+            session,
+            nombre="ORGANISMO_DEMO_UI",
+            tipo_contraparte=TipoContraparte.ORGANISMO_PUBLICO,
+        )
         crear_factura_emitida(
             session,
             numero_factura="F-UI-0001",
@@ -102,6 +116,33 @@ def test_paginas_streamlit_renderizan_sin_errores_con_datos_sinteticos(
             linea_negocio=LineaNegocio.OBRA_CIVIL,
             base_imponible=Decimal("1000.00"),
             iva_porcentaje=Decimal("21.00"),
+        )
+        crear_prestamo(
+            session,
+            codigo="PREST-UI-01",
+            nombre="Préstamo Demo UI",
+            contraparte_id=financiera.id,
+            fecha_inicio=date(2026, 1, 1),
+            capital_inicial=Decimal("12000.00"),
+            tipo_interes_anual=Decimal("4.0000"),
+            num_cuotas=12,
+            generar_calendario=True,
+        )
+        crear_subvencion(
+            session,
+            codigo="SUBV-UI-01",
+            nombre="Subvención Demo UI",
+            contraparte_id=organismo.id,
+            importe_concedido=Decimal("5000.00"),
+        )
+        crear_estimacion_fiscal(
+            session,
+            ejercicio=2026,
+            periodo=PeriodoFiscal.T1,
+            modelo_fiscal="303",
+            base_calculo_estimada=Decimal("10000.00"),
+            cuota_estimada=Decimal("1200.00"),
+            supuestos_calculo="Supuesto sintético de prueba UI.",
         )
     engine.dispose()
 
